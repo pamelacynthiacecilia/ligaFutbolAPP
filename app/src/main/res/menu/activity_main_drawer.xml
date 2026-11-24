@@ -1,20 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     tools:showIn="navigation_view">
 
     <group android:checkableBehavior="single">
+
         <item
             android:id="@+id/nav_home"
             android:icon="@drawable/ic_menu_camera"
             android:title="@string/menu_home" />
+
         <item
-            android:id="@+id/nav_gallery"
+            android:id="@+id/nav_clubes"
             android:icon="@drawable/ic_menu_gallery"
-            android:title="@string/menu_gallery" />
+            android:title="@string/menu_clubes" />
+
         <item
-            android:id="@+id/nav_slideshow"
+            android:id="@+id/nav_categorias"
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="@string/menu_categorias" />
+
+        <item
+            android:id="@+id/nav_jugadores"
             android:icon="@drawable/ic_menu_slideshow"
-            android:title="@string/menu_slideshow" />
+            android:title="@string/menu_jugadores" />
+
+        <item
+            android:id="@+id/nav_comision_directiva"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_comision_directiva" />
+
+        <item
+            android:id="@+id/nav_usuarios"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_usuarios" />
+
+        <item
+            android:id="@+id/nav_perfil"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_perfil" />
+
     </group>
+
 </menu>

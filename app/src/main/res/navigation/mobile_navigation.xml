@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_home">
+    app:startDestination="@id/nav_home">
 
     <fragment
         android:id="@+id/nav_home"
@@ -12,14 +14,39 @@
         tools:layout="@layout/fragment_home" />
 
     <fragment
-        android:id="@+id/nav_gallery"
-        android:name="com.example.ligalocalfutbol.ui.gallery.GalleryFragment"
-        android:label="@string/menu_gallery"
-        tools:layout="@layout/fragment_gallery" />
+        android:id="@+id/nav_clubes"
+        android:name="com.example.ligalocalfutbol.ui.clubes.ClubesFragment"
+        android:label="@string/menu_clubes"
+        tools:layout="@layout/fragment_clubes"/>
 
     <fragment
-        android:id="@+id/nav_slideshow"
-        android:name="com.example.ligalocalfutbol.ui.slideshow.SlideshowFragment"
-        android:label="@string/menu_slideshow"
-        tools:layout="@layout/fragment_slideshow" />
+        android:id="@+id/nav_categorias"
+        android:name="com.example.ligalocalfutbol.ui.categorias.CategoriasFragment"
+        android:label="@string/menu_categorias"
+        tools:layout="@layout/fragment_categorias" />
+
+    <fragment
+        android:id="@+id/nav_jugadores"
+        android:name="com.example.ligalocalfutbol.ui.jugadores.JugadoresFragment"
+        android:label="@string/menu_jugadores"
+        tools:layout="@layout/fragment_jugadores" />
+
+    <fragment
+        android:id="@+id/nav_comision_directiva"
+        android:name="com.example.ligalocalfutbol.ui.comisionDirectiva.ComisionDirectivaFragment"
+        android:label="@string/menu_comision_directiva"
+        tools:layout="@layout/fragment_comision_directiva" />
+
+    <fragment
+        android:id="@+id/nav_usuarios"
+        android:name="com.example.ligalocalfutbol.ui.usuario.UsuarioFragment"
+        android:label="@string/menu_usuarios"
+        tools:layout="@layout/fragment_usuario" />
+
+    <fragment
+        android:id="@+id/nav_perfil"
+        android:name="com.example.ligalocalfutbol.ui.perfil.PerfilFragment"
+        android:label="@string/menu_perfil"
+        tools:layout="@layout/fragment_perfil" />
+
 </navigation>

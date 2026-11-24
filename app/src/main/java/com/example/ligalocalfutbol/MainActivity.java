@@ -42,12 +42,73 @@ public class MainActivity extends AppCompatActivity {
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_gallery, R.id.nav_slideshow)
+                R.id.nav_home,
+                R.id.nav_clubes,
+                R.id.nav_categorias,
+                R.id.nav_jugadores,
+                R.id.nav_comision_directiva,
+                R.id.nav_usuarios,
+                R.id.nav_perfil)
                 .setOpenableLayout(drawer)
                 .build();
+
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+
+
+        navigationView.setNavigationItemSelectedListener(item -> {
+
+            int id = item.getItemId();
+
+            android.util.Log.d("MENU_DRAWER",
+                    "Opción pulsada: " + getResources()
+                            .getResourceEntryName(id));
+
+            boolean navego;
+
+            if (id == R.id.nav_home) {
+
+                // Regresar al Inicio que ya existe en la pila.
+                navego = navController.popBackStack(
+                        R.id.nav_home, false);
+
+                if (!navego) {
+                    if (navController.getCurrentDestination() != null
+                            && navController.getCurrentDestination().getId()
+                            == R.id.nav_home) {
+                        navego = true;
+                    } else {
+                        navController.navigate(R.id.nav_home);
+                        navego = true;
+                    }
+                }
+
+            } else {
+                // Clubes y Jugadores conservan la navegación normal.
+                navego = NavigationUI.onNavDestinationSelected(
+                        item, navController);
+            }
+
+            if (navego) {
+                navigationView.setCheckedItem(item);
+                drawer.closeDrawer(
+                        androidx.core.view.GravityCompat.START);
+            }
+
+            return navego;
+        });
+
+
+        navController.addOnDestinationChangedListener(
+                (controller, destination, arguments) -> {
+                    android.util.Log.d(
+                            "NAVEGACION",
+                            "Destino: " + getResources()
+                                    .getResourceEntryName(destination.getId())
+                    );
+                }
+        );
     }
 
     @Override

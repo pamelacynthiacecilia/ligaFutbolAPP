@@ -7,7 +7,13 @@
     <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
 
-    <string name="menu_home">Home</string>
-    <string name="menu_gallery">Gallery</string>
-    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_home">Inicio</string>
+    <string name="menu_clubes">Clubes</string>
+    <string name="menu_jugadores">Jugadores</string>
+    <string name="menu_categorias">Categorías</string>
+    <string name="menu_comision_directiva">Comisión Directiva</string>
+    <string name="menu_usuarios">Usuarios</string>
+    <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_logout">Cerrar sesión</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

@@ -1,16 +1,16 @@
-package com.example.ligalocalfutbol.ui.gallery;
+package com.example.ligalocalfutbol.ui.comisionDirectiva;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-public class GalleryViewModel extends ViewModel {
+public class ComisionDirectivaViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
 
-    public GalleryViewModel() {
+    public ComisionDirectivaViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("This is gallery fragment");
+        mText.setValue("Comisión Directiva");
     }
 
     public LiveData<String> getText() {

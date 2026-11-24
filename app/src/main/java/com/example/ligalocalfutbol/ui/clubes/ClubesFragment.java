@@ -1,4 +1,4 @@
-package com.example.ligalocalfutbol.ui.gallery;
+package com.example.ligalocalfutbol.ui.clubes;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,21 +10,21 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.ligalocalfutbol.databinding.FragmentGalleryBinding;
+import com.example.ligalocalfutbol.databinding.FragmentClubesBinding;
 
-public class GalleryFragment extends Fragment {
+public class ClubesFragment extends Fragment {
 
-    private FragmentGalleryBinding binding;
+    private FragmentClubesBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        GalleryViewModel galleryViewModel =
-                new ViewModelProvider(this).get(GalleryViewModel.class);
+        ClubesViewModel galleryViewModel =
+                new ViewModelProvider(this).get(ClubesViewModel.class);
 
-        binding = FragmentGalleryBinding.inflate(inflater, container, false);
+        binding = FragmentClubesBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textGallery;
+        final TextView textView = binding.textClubes;
         galleryViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
