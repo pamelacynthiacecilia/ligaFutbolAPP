@@ -1,0 +1,36 @@
+package com.example.ligalocalfutbol.request;
+import com.example.ligalocalfutbol.modelo.CambiarPasswordView;
+import com.example.ligalocalfutbol.modelo.Club;
+import com.example.ligalocalfutbol.modelo.LoginResponse;
+import com.example.ligalocalfutbol.modelo.LoginView;
+
+import java.util.List;
+
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.PUT;
+import retrofit2.http.POST;
+
+public interface ApiClientInterface {
+
+    // Autenticación de usuarios
+    @POST("api/auth/login")
+    Call<LoginResponse> login(
+            @Body LoginView credenciales
+    );
+
+    @PUT("api/usuarios/cambiarPassword")
+    Call<Void> cambiarPassword(
+            @Header("Authorization") String token,
+            @Body CambiarPasswordView datos
+    );
+
+    @GET("api/clubes/obtenerTodos")
+    Call<List<Club>> obtenerTodosClubes(
+            @Header("Authorization") String token
+    );
+}
+
+
