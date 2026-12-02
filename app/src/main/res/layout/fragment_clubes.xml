@@ -5,14 +5,34 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp">
-    <TextView
-        android:id="@+id/text_clubes"
+
+    <!-- Encabezado: título y botón Nuevo -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Clubes"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
+        <TextView
+            android:id="@+id/text_clubes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Clubes"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnNuevoClub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:minHeight="48dp"
+            android:text="+ Nuevo" />
+
+    </LinearLayout>
+
+    <!-- Descripción del módulo -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,47 +40,37 @@
         android:text="Consultá y gestioná los clubes de la liga"
         android:textSize="14sp" />
 
-    <LinearLayout
+    <!-- Buscador -->
+    <EditText
+        android:id="@+id/editBuscarClubes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:minHeight="48dp"
+        android:hint="Buscar club..."
+        android:inputType="text"
+        android:singleLine="true" />
 
-
-        <EditText
-            android:id="@+id/editBuscarClubes"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:minHeight="48dp"
-            android:hint="Buscar club..."
-            android:inputType="text"
-            android:singleLine="true" />
-
-        <Button
-            android:id="@+id/btnNuevoClub"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="Nuevo" />
-
-    </LinearLayout>
-
+    <!-- Indicador de carga -->
     <ProgressBar
         android:id="@+id/progressClubes"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:layout_marginTop="16dp"
         android:visibility="gone" />
 
+    <!-- Listado de clubes -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerClubes"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp" />
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
 
+    <!-- Mensaje cuando no hay resultados o existe un error -->
     <TextView
         android:id="@+id/textSinClubes"
         android:layout_width="match_parent"
@@ -69,6 +79,7 @@
         android:gravity="center"
         android:padding="16dp"
         android:text="No se encontraron clubes."
+        android:textSize="16sp"
         android:visibility="gone" />
 
 </LinearLayout>

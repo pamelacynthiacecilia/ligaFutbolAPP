@@ -15,6 +15,9 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.ligalocalfutbol.databinding.ActivityMainBinding;
+import android.content.Intent;
+import com.example.ligalocalfutbol.request.SessionManager;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -24,6 +27,26 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        String token = SessionManager.leerToken(this);
+
+        if (token == null || token.trim().isEmpty()) {
+
+            Intent intent = new Intent(
+                    this,
+                    LoginActivity.class
+            );
+
+            intent.setFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK |
+                            Intent.FLAG_ACTIVITY_CLEAR_TASK
+            );
+
+            startActivity(intent);
+            finish();
+            return;
+        }
+
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -60,6 +83,30 @@ public class MainActivity extends AppCompatActivity {
         navigationView.setNavigationItemSelectedListener(item -> {
 
             int id = item.getItemId();
+
+
+            if (id == R.id.action_logout) {
+
+                // Eliminar los datos de sesión
+                SessionManager.cerrarSesion(this);
+
+                // Regresar al Login
+                Intent intent = new Intent(
+                        this,
+                        LoginActivity.class
+                );
+
+                intent.setFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK |
+                                Intent.FLAG_ACTIVITY_CLEAR_TASK
+                );
+
+                startActivity(intent);
+                finish();
+
+                return true;
+            }
+
 
             android.util.Log.d("MENU_DRAWER",
                     "Opción pulsada: " + getResources()

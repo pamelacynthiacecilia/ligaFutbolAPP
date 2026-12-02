@@ -12,8 +12,10 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.ligalocalfutbol.R;
 import com.example.ligalocalfutbol.databinding.FragmentClubesBinding;
 
 import java.util.List;
@@ -46,14 +48,17 @@ public class ClubesFragment extends Fragment {
         viewModel = new ViewModelProvider(this)
                 .get(ClubesViewModel.class);
 
-        // Configurar listado
+        // Configurar RecyclerView
+
         ClubAdapter adapter = new ClubAdapter(club -> {
-            Toast.makeText(
-                    requireContext(),
-                    "Club seleccionado: " + club.nombre,
-                    Toast.LENGTH_SHORT
-            ).show();
+
+            Bundle argumentos = new Bundle();
+            argumentos.putInt("idClub", club.id);
+
+            NavHostFragment.findNavController(this)
+                    .navigate(R.id.nav_detalle_club, argumentos);
         });
+
 
         binding.recyclerClubes.setLayoutManager(
                 new LinearLayoutManager(requireContext())
@@ -61,32 +66,32 @@ public class ClubesFragment extends Fragment {
 
         binding.recyclerClubes.setAdapter(adapter);
 
-        // Observar cambios en el listado
+        // Observar listado de clubes
         viewModel.getClubesVisibles().observe(
                 getViewLifecycleOwner(),
                 clubes -> {
 
-                    List<ClubItem> lista = clubes;
-
-                    if (lista == null) {
-                        return;
+                    if (clubes != null) {
+                        adapter.actualizarClubes(clubes);
                     }
 
-                    adapter.actualizarClubes(lista);
-
-                    boolean vacio = lista.isEmpty();
-
-                    binding.recyclerClubes.setVisibility(
-                            vacio ? View.GONE : View.VISIBLE
-                    );
-
-                    binding.textSinClubes.setVisibility(
-                            vacio ? View.VISIBLE : View.GONE
-                    );
+                    actualizarEstadoPantalla();
                 }
         );
 
-        // Detectar cambios en el buscador
+        // Observar indicador de carga
+        viewModel.getCargando().observe(
+                getViewLifecycleOwner(),
+                cargando -> actualizarEstadoPantalla()
+        );
+
+        // Observar errores
+        viewModel.getResultadoError().observe(
+                getViewLifecycleOwner(),
+                error -> actualizarEstadoPantalla()
+        );
+
+        // Buscador de clubes
         binding.editBuscarClubes.addTextChangedListener(
                 new TextWatcher() {
 
@@ -113,6 +118,53 @@ public class ClubesFragment extends Fragment {
                     }
                 }
         );
+
+        // Solicitar clubes reales a la API
+        viewModel.cargarClubes();
+    }
+
+    private void actualizarEstadoPantalla() {
+
+        if (binding == null) {
+            return;
+        }
+
+        boolean estaCargando = Boolean.TRUE.equals(
+                viewModel.getCargando().getValue()
+        );
+
+        List<ClubItem> clubes =
+                viewModel.getClubesVisibles().getValue();
+
+        boolean hayClubes =
+                clubes != null && !clubes.isEmpty();
+
+        String error =
+                viewModel.getResultadoError().getValue();
+
+        binding.progressClubes.setVisibility(
+                estaCargando ? View.VISIBLE : View.GONE
+        );
+
+        binding.recyclerClubes.setVisibility(
+                !estaCargando && hayClubes
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+
+        binding.textSinClubes.setVisibility(
+                !estaCargando && !hayClubes
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+
+        if (error != null && !error.isEmpty()) {
+            binding.textSinClubes.setText(error);
+        } else {
+            binding.textSinClubes.setText(
+                    "No se encontraron clubes."
+            );
+        }
     }
 
     @Override

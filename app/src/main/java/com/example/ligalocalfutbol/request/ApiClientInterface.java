@@ -12,6 +12,7 @@ import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.PUT;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
 
 public interface ApiClientInterface {
 
@@ -31,6 +32,14 @@ public interface ApiClientInterface {
     Call<List<Club>> obtenerTodosClubes(
             @Header("Authorization") String token
     );
+
+
+    @GET("api/clubes/obtener/{id}")
+    Call<Club> obtenerClubPorId(
+            @Header("Authorization") String token,
+            @Path("id") int id
+    );
+
 }
 
 

@@ -49,4 +49,16 @@
         android:label="@string/menu_perfil"
         tools:layout="@layout/fragment_perfil" />
 
+    <fragment
+        android:id="@+id/nav_detalle_club"
+        android:name="com.example.ligalocalfutbol.ui.clubes.DetalleClubFragment"
+        android:label="Detalle del club"
+        tools:layout="@layout/fragment_detalle_club">
+
+        <argument
+            android:name="idClub"
+            app:argType="integer" />
+
+    </fragment>
+
 </navigation>
