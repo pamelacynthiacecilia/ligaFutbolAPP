@@ -157,4 +157,10 @@ public class ClubesViewModel extends AndroidViewModel {
 
         clubesVisibles.setValue(resultado);
     }
+
+    //Refrescar clubes
+    public void refrescarClubes() {
+        datosCargados = false;
+        cargarClubes();
+    }
 }

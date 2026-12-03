@@ -10,13 +10,16 @@
     android:layout_marginTop="5dp"
     android:background="?attr/selectableItemBackground">
 
+
+
     <ImageView
         android:id="@+id/imageEscudoClub"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:src="@drawable/ic_menu_gallery"
-        android:scaleType="centerInside"
-        android:contentDescription="@null" />
+        android:scaleType="fitCenter"
+        android:contentDescription="Imagen del club" />
+
 
     <LinearLayout
         android:layout_width="0dp"

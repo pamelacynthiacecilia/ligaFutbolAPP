@@ -79,14 +79,14 @@
                 android:layout_marginTop="12dp"
                 android:textSize="16sp" />
 
+
             <Button
-                android:id="@+id/btnNuevoClubDetalle"
+                android:id="@+id/btnEditarClub"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="24dp"
                 android:minHeight="48dp"
-                android:text="Nuevo club"
-                android:enabled="false" />
+                android:text="Editar club" />
 
         </LinearLayout>
 

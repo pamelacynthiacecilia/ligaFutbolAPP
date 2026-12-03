@@ -59,6 +59,26 @@
             android:name="idClub"
             app:argType="integer" />
 
+        <action
+            android:id="@+id/action_detalleClub_to_crearClub"
+            app:destination="@id/nav_crear_club" />
+
+
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_crear_club"
+        android:name="com.example.ligalocalfutbol.ui.clubes.CrearClubFragment"
+        android:label="Club"
+        tools:layout="@layout/fragment_crear_club">
+
+        <argument
+            android:name="idClub"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+    </fragment>
+
+
 
 </navigation>

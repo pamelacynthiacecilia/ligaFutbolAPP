@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.ligalocalfutbol.modelo.Club;
 import com.example.ligalocalfutbol.databinding.FragmentDetalleClubBinding;
@@ -33,6 +34,8 @@ public class DetalleClubFragment extends Fragment {
         return binding.getRoot();
     }
 
+
+
     @Override
     public void onViewCreated(
             @NonNull View view,
@@ -40,32 +43,68 @@ public class DetalleClubFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        // Inicializar ViewModel
         viewModel = new ViewModelProvider(this)
                 .get(DetalleClubViewModel.class);
 
+        // Configurar botón Editar club
+        binding.btnEditarClub.setOnClickListener(v -> {
+
+            int idClub = requireArguments().getInt("idClub", -1);
+
+            if (idClub > 0) {
+
+                Bundle argumentos = new Bundle();
+                argumentos.putInt("idClub", idClub);
+
+                NavHostFragment.findNavController(this)
+                        .navigate(
+                                R.id.action_detalleClub_to_crearClub,
+                                argumentos
+                        );
+            }
+        });
+
+        // Observar datos del club
         viewModel.getClub().observe(
                 getViewLifecycleOwner(),
                 club -> {
+
                     if (club != null) {
                         mostrarClub(club);
                     }
+
                     actualizarPantalla();
                 }
         );
 
+        // Observar indicador de carga
         viewModel.getCargando().observe(
                 getViewLifecycleOwner(),
                 cargando -> actualizarPantalla()
         );
 
+        // Observar errores
         viewModel.getError().observe(
                 getViewLifecycleOwner(),
                 error -> actualizarPantalla()
         );
-
-        int idClub = requireArguments().getInt("idClub", -1);
-        viewModel.obtenerClub(idClub);
     }
+
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        // Obtener ID del club seleccionado
+        int idClub = requireArguments().getInt("idClub", -1);
+
+        // Recuperar los datos actuales desde la API
+        if (viewModel != null && idClub > 0) {
+            viewModel.obtenerClub(idClub);
+        }
+    }
+
 
     private void mostrarClub(Club club) {
 

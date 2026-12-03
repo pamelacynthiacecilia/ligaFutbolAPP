@@ -7,11 +7,11 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavBackStackEntry;
+import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -45,11 +45,11 @@ public class ClubesFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
+        //iniciar viewModel
         viewModel = new ViewModelProvider(this)
                 .get(ClubesViewModel.class);
 
         // Configurar RecyclerView
-
         ClubAdapter adapter = new ClubAdapter(club -> {
 
             Bundle argumentos = new Bundle();
@@ -66,30 +66,11 @@ public class ClubesFragment extends Fragment {
 
         binding.recyclerClubes.setAdapter(adapter);
 
-        // Observar listado de clubes
-        viewModel.getClubesVisibles().observe(
-                getViewLifecycleOwner(),
-                clubes -> {
-
-                    if (clubes != null) {
-                        adapter.actualizarClubes(clubes);
-                    }
-
-                    actualizarEstadoPantalla();
-                }
-        );
-
-        // Observar indicador de carga
-        viewModel.getCargando().observe(
-                getViewLifecycleOwner(),
-                cargando -> actualizarEstadoPantalla()
-        );
-
-        // Observar errores
-        viewModel.getResultadoError().observe(
-                getViewLifecycleOwner(),
-                error -> actualizarEstadoPantalla()
-        );
+        //btn Nuevo CLub
+        binding.btnNuevoClub.setOnClickListener(v -> {
+            NavHostFragment.findNavController(this)
+                    .navigate(R.id.nav_crear_club);
+        });
 
         // Buscador de clubes
         binding.editBuscarClubes.addTextChangedListener(
@@ -119,7 +100,78 @@ public class ClubesFragment extends Fragment {
                 }
         );
 
-        // Solicitar clubes reales a la API
+        // Observar listado de clubes
+        viewModel.getClubesVisibles().observe(
+                getViewLifecycleOwner(),
+                clubes -> {
+
+                    if (clubes != null) {
+                        adapter.actualizarClubes(clubes);
+                    }
+
+                    actualizarEstadoPantalla();
+                }
+        );
+
+        // Observar indicador de carga
+        viewModel.getCargando().observe(
+                getViewLifecycleOwner(),
+                cargando -> actualizarEstadoPantalla()
+        );
+
+        // Observar errores
+        viewModel.getResultadoError().observe(
+                getViewLifecycleOwner(),
+                error -> actualizarEstadoPantalla()
+        );
+
+
+        // Detectar cuando se creó un nuevo club
+        NavController navController =
+                NavHostFragment.findNavController(this);
+
+        NavBackStackEntry entradaActual =
+                navController.getCurrentBackStackEntry();
+
+        if (entradaActual != null) {
+
+            entradaActual.getSavedStateHandle()
+                    .<Boolean>getLiveData("clubCreado")
+                    .observe(getViewLifecycleOwner(), creado -> {
+
+                        if (Boolean.TRUE.equals(creado)) {
+
+                            // Consumir la señal una sola vez
+                            entradaActual.getSavedStateHandle()
+                                    .remove("clubCreado");
+
+                            // Recuperar el listado actualizado
+                            viewModel.refrescarClubes();
+                        }
+                    });
+        }
+
+
+        // Detectar cuando se actualizó un club
+        if (entradaActual != null) {
+
+            entradaActual.getSavedStateHandle()
+                    .<Boolean>getLiveData("clubActualizado")
+                    .observe(getViewLifecycleOwner(), actualizado -> {
+
+                        if (Boolean.TRUE.equals(actualizado)) {
+
+                            entradaActual.getSavedStateHandle()
+                                    .remove("clubActualizado");
+
+                            viewModel.refrescarClubes();
+                        }
+                    });
+        }
+
+
+
+        // Solicitar clubes a la API
         viewModel.cargarClubes();
     }
 

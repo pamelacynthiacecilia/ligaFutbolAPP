@@ -50,12 +50,8 @@ public class DetalleClubViewModel extends AndroidViewModel {
             return;
         }
 
+        // Evitar solicitudes simultáneas
         if (Boolean.TRUE.equals(cargando.getValue())) {
-            return;
-        }
-
-        if (club.getValue() != null
-                && club.getValue().getId() == id) {
             return;
         }
 
