@@ -1,14 +1,18 @@
 
 package com.example.ligalocalfutbol.ui.clubes;
 
+//import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavBackStackEntry;
+import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.ligalocalfutbol.modelo.Club;
@@ -16,6 +20,15 @@ import com.example.ligalocalfutbol.databinding.FragmentDetalleClubBinding;
 import com.bumptech.glide.Glide;
 import com.example.ligalocalfutbol.R;
 import com.example.ligalocalfutbol.request.ApiClient;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import android.content.DialogInterface;
+import android.graphics.Typeface;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 
 public class DetalleClubFragment extends Fragment {
 
@@ -65,6 +78,82 @@ public class DetalleClubFragment extends Fragment {
             }
         });
 
+
+        // Configurar botón Inactivar club
+        binding.btnInactivarClub.setOnClickListener(v -> {
+
+            Club club = viewModel.getClub().getValue();
+
+            if (club == null) {
+                return;
+            }
+
+            int colorAdvertencia = ContextCompat.getColor(
+                    requireContext(),
+                    R.color.dialog_advertencia
+            );
+
+            int colorSecundario = ContextCompat.getColor(
+                    requireContext(),
+                    R.color.dialog_secundario
+            );
+
+            // Estilo del encabezado
+            String textoTitulo = "Inactivar club";
+
+            SpannableString titulo =
+                    new SpannableString(textoTitulo);
+
+            titulo.setSpan(
+                    new ForegroundColorSpan(colorAdvertencia),
+                    0,
+                    titulo.length(),
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            titulo.setSpan(
+                    new StyleSpan(Typeface.BOLD),
+                    0,
+                    titulo.length(),
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            // Construir diálogo
+            AlertDialog dialog =
+                    new MaterialAlertDialogBuilder(requireContext())
+                            .setTitle(titulo)
+                            .setMessage(
+                                    "¿Querés inactivar el club "
+                                            + club.getNombre()
+                                            + "?\n\n"
+                                            + "El club conservará su información "
+                                            + "y podrá reactivarse desde Editar club."
+                            )
+                            .setNegativeButton("Cancelar", null)
+                            .setPositiveButton(
+                                    "Inactivar",
+                                    (d, which) -> {
+                                        viewModel.eliminarClub(club.getId());
+                                    }
+                            )
+                            .create();
+
+            dialog.show();
+
+            // Botón principal
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+                    .setTextColor(colorAdvertencia);
+
+            dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+                    .setTypeface(null, Typeface.BOLD);
+
+            // Botón secundario
+            dialog.getButton(DialogInterface.BUTTON_NEGATIVE)
+                    .setTextColor(colorSecundario);
+        });
+
+
+
         // Observar datos del club
         viewModel.getClub().observe(
                 getViewLifecycleOwner(),
@@ -89,6 +178,45 @@ public class DetalleClubFragment extends Fragment {
                 getViewLifecycleOwner(),
                 error -> actualizarPantalla()
         );
+
+
+        // Observar estado de eliminación
+        viewModel.getEliminando().observe(
+                getViewLifecycleOwner(),
+                eliminando -> actualizarPantalla()
+        );
+
+        // Observar eliminación exitosa
+        viewModel.getEliminado().observe(
+                getViewLifecycleOwner(),
+                eliminado -> {
+
+                    if (Boolean.TRUE.equals(eliminado)) {
+
+                        viewModel.limpiarEliminado();
+
+                        Toast.makeText(
+                                requireContext(),
+                                "El club se inactivo correctamente.",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                        NavController navController =
+                                NavHostFragment.findNavController(this);
+
+                        NavBackStackEntry anterior =
+                                navController.getPreviousBackStackEntry();
+
+                        if (anterior != null) {
+                            anterior.getSavedStateHandle()
+                                    .set("clubEliminado", true);
+                        }
+
+                        navController.popBackStack();
+                    }
+                }
+        );
+
     }
 
 
@@ -129,6 +257,9 @@ public class DetalleClubFragment extends Fragment {
                 "Estado: " + (club.isEstado() ? "Activo" : "Inactivo")
         );
 
+        binding.btnInactivarClub.setVisibility(
+                club.isEstado() ? View.VISIBLE : View.GONE
+        );
         //mostrar la imagen del escudo del club
         String escudo = club.getEscudo();
 
@@ -176,6 +307,20 @@ public class DetalleClubFragment extends Fragment {
         boolean estaCargando = Boolean.TRUE.equals(
                 viewModel.getCargando().getValue()
         );
+
+        boolean estaEliminando = Boolean.TRUE.equals(
+                viewModel.getEliminando().getValue()
+        );
+
+        boolean permitirAcciones =
+                !estaCargando
+                        && !estaEliminando
+                        && viewModel.getClub().getValue() != null;
+
+        binding.btnEditarClub.setEnabled(permitirAcciones);
+        binding.btnInactivarClub.setEnabled(permitirAcciones);
+
+
 
         Club club = viewModel.getClub().getValue();
         String error = viewModel.getError().getValue();

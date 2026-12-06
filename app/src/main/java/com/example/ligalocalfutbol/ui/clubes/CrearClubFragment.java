@@ -85,12 +85,12 @@ public class CrearClubFragment extends Fragment {
         modoEdicion = idClub > 0;
 
 
-        Toast.makeText(
+        /*Toast.makeText(
                 requireContext(),
                 "CrearClubFragment abierto - ID: " + idClub
                         + " - Edición: " + modoEdicion,
                 Toast.LENGTH_LONG
-        ).show();
+        ).show();*/
 
 
         if (modoEdicion) {

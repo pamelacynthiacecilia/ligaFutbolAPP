@@ -7,7 +7,10 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.example.ligalocalfutbol.R;
 import com.example.ligalocalfutbol.databinding.ItemClubBinding;
+import com.example.ligalocalfutbol.request.ApiClient;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,6 +52,35 @@ public class ClubAdapter
         ClubItem club = clubes.get(position);
 
         holder.binding.textNombreClub.setText(club.nombre);
+
+
+// Mostrar escudo del club en miniatura
+        String escudo = club.escudo;
+
+        if (escudo != null && !escudo.trim().isEmpty()) {
+
+            String ruta = escudo.startsWith("/")
+                    ? escudo.substring(1)
+                    : escudo;
+
+            String urlEscudo = ApiClient.getBaseUrl() + ruta;
+
+            Glide.with(holder.itemView)
+                    .load(urlEscudo)
+                    .placeholder(R.drawable.ic_menu_gallery)
+                    .error(R.drawable.ic_menu_gallery)
+                    .into(holder.binding.imageEscudoClub);
+
+        } else {
+
+            Glide.with(holder.itemView)
+                    .clear(holder.binding.imageEscudoClub);
+
+            holder.binding.imageEscudoClub.setImageResource(
+                    R.drawable.ic_menu_gallery
+            );
+        }
+
 
         holder.binding.getRoot().setOnClickListener(v -> {
             if (listener != null) {

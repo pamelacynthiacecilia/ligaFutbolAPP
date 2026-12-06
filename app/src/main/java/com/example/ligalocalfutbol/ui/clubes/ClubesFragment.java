@@ -152,6 +152,25 @@ public class ClubesFragment extends Fragment {
         }
 
 
+        // Detectar cuando se eliminó un club
+        if (entradaActual != null) {
+
+            entradaActual.getSavedStateHandle()
+                    .<Boolean>getLiveData("clubEliminado")
+                    .observe(getViewLifecycleOwner(), eliminado -> {
+
+                        if (Boolean.TRUE.equals(eliminado)) {
+
+                            // Consumir la señal
+                            entradaActual.getSavedStateHandle()
+                                    .remove("clubEliminado");
+
+                            // Actualizar el listado desde la API
+                            viewModel.refrescarClubes();
+                        }
+                    });
+        }
+
         // Detectar cuando se actualizó un club
         if (entradaActual != null) {
 
@@ -168,7 +187,6 @@ public class ClubesFragment extends Fragment {
                         }
                     });
         }
-
 
 
         // Solicitar clubes a la API

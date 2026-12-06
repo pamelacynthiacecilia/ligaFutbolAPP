@@ -9,6 +9,7 @@ import java.util.List;
 import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.Multipart;
@@ -65,6 +66,13 @@ public interface ApiClientInterface {
             @Header("Authorization") String token,
             @Path("id") int id,
             @Body Club club
+    );
+
+
+    @DELETE("api/clubes/eliminar/{id}")
+    Call<Void> eliminarClub(
+            @Header("Authorization") String token,
+            @Path("id") int id
     );
 
 }

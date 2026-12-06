@@ -27,6 +27,16 @@ public class DetalleClubViewModel extends AndroidViewModel {
     private final MutableLiveData<String> error =
             new MutableLiveData<>();
 
+
+    // Estado de la operación de eliminación
+    private final MutableLiveData<Boolean> eliminando =
+            new MutableLiveData<>(false);
+
+    // Resultado exitoso de la eliminación
+    private final MutableLiveData<Boolean> eliminado =
+            new MutableLiveData<>(false);
+
+
     public DetalleClubViewModel(@NonNull Application application) {
         super(application);
     }
@@ -42,6 +52,20 @@ public class DetalleClubViewModel extends AndroidViewModel {
     public LiveData<String> getError() {
         return error;
     }
+
+
+    public LiveData<Boolean> getEliminando() {
+        return eliminando;
+    }
+
+    public LiveData<Boolean> getEliminado() {
+        return eliminado;
+    }
+
+    public void limpiarEliminado() {
+        eliminado.setValue(false);
+    }
+
 
     public void obtenerClub(int id) {
 
@@ -114,4 +138,85 @@ public class DetalleClubViewModel extends AndroidViewModel {
                     }
                 });
     }
+
+
+    public void eliminarClub(int idClub) {
+
+        if (idClub <= 0) {
+            error.setValue("Identificador de club inválido.");
+            return;
+        }
+
+        if (Boolean.TRUE.equals(eliminando.getValue())
+                || Boolean.TRUE.equals(cargando.getValue())) {
+            return;
+        }
+
+        String token = SessionManager.leerToken(getApplication());
+
+        if (token == null || token.isEmpty()) {
+            error.setValue("No hay una sesión activa.");
+            return;
+        }
+
+        error.setValue(null);
+        eliminando.setValue(true);
+
+        ApiClient.getApiClientInterface()
+                .eliminarClub("Bearer " + token, idClub)
+                .enqueue(new Callback<Void>() {
+
+                    @Override
+                    public void onResponse(
+                            @NonNull Call<Void> call,
+                            @NonNull Response<Void> response) {
+
+                        eliminando.setValue(false);
+
+                        if (response.isSuccessful()) {
+
+                            eliminado.setValue(true);
+
+                        } else if (response.code() == 401) {
+
+                            error.setValue(
+                                    "La sesión no es válida o venció."
+                            );
+
+                        } else if (response.code() == 403) {
+
+                            error.setValue(
+                                    "No tenés permisos para eliminar clubes."
+                            );
+
+                        } else if (response.code() == 404) {
+
+                            error.setValue(
+                                    "El club ya no existe."
+                            );
+
+                        } else {
+
+                            error.setValue(
+                                    "No se pudo eliminar el club. HTTP: "
+                                            + response.code()
+                            );
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            @NonNull Call<Void> call,
+                            @NonNull Throwable t) {
+
+                        eliminando.setValue(false);
+
+                        error.setValue(
+                                "No se pudo confirmar la eliminación: "
+                                        + t.getMessage()
+                        );
+                    }
+                });
+    }
+
 }

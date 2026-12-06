@@ -53,7 +53,7 @@ public class ClubesViewModel extends AndroidViewModel {
         return resultadoError;
     }
 
-    // Obtener clubes desde la API
+    // Obtener clubes
     public void cargarClubes() {
 
         if (datosCargados ||
@@ -95,7 +95,8 @@ public class ClubesViewModel extends AndroidViewModel {
                                 todosLosClubes.add(
                                         new ClubItem(
                                                 club.getId(),
-                                                club.getNombre()
+                                                club.getNombre(),
+                                                club.getEscudo()
                                         )
                                 );
                             }

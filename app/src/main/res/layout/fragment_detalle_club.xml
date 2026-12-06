@@ -88,6 +88,16 @@
                 android:minHeight="48dp"
                 android:text="Editar club" />
 
+
+            <Button
+                android:id="@+id/btnInactivarClub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:minHeight="48dp"
+                android:text="Inactivar club" />
+
+
         </LinearLayout>
 
     </LinearLayout>
