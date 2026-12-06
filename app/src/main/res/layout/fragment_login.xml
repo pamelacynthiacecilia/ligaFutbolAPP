@@ -16,8 +16,7 @@
         <ImageView
             android:layout_width="90dp"
             android:layout_height="90dp"
-            android:src="@drawable/ic_menu_gallery"
-            android:contentDescription="@string/app_name" />
+            android:src="@drawable/liga_vm_sl"/>
 
         <TextView
             android:layout_width="match_parent"
