@@ -14,8 +14,8 @@
         android:padding="24dp">
 
         <ImageView
-            android:layout_width="90dp"
-            android:layout_height="90dp"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
             android:src="@drawable/liga_vm_sl"/>
 
         <TextView
@@ -81,7 +81,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:minHeight="48dp"
+            android:minHeight="62dp"
             android:text="Iniciar sesión" />
 
         <ProgressBar

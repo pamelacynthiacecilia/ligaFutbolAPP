@@ -1,10 +1,11 @@
 package com.example.ligalocalfutbol;
 
 import android.os.Bundle;
-import android.view.View;
 import android.view.Menu;
 
-import com.google.android.material.snackbar.Snackbar;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.ImageView;
 import com.google.android.material.navigation.NavigationView;
 
 import androidx.navigation.NavController;
@@ -55,6 +56,62 @@ public class MainActivity extends AppCompatActivity {
 
         DrawerLayout drawer = binding.drawerLayout;
         NavigationView navigationView = binding.navView;
+
+
+        String rol = SessionManager.leerRol(this);
+        String email = SessionManager.leerEmail(this);
+
+// Personalizar el encabezado del menú
+        if (navigationView.getHeaderCount() > 0) {
+
+            View header = navigationView.getHeaderView(0);
+
+            TextView textRolUsuario =
+                    header.findViewById(R.id.textRolUsuario);
+
+            TextView textEmailUsuario =
+                    header.findViewById(R.id.textEmailUsuario);
+
+            ImageView imagenRol =
+                    header.findViewById(R.id.imageView);
+
+            // Mostrar el correo del usuario autenticado
+            textEmailUsuario.setText(
+                    email != null ? email : ""
+            );
+
+            // Mostrar título e imagen según el rol
+            if ("Admin".equalsIgnoreCase(rol)) {
+
+                textRolUsuario.setText("Administrador de Liga");
+                imagenRol.setImageResource(
+                        R.mipmap.ic_launcher_round
+                );
+
+            } else if ("Presidente".equalsIgnoreCase(rol)) {
+
+                textRolUsuario.setText("Presidente de club");
+                imagenRol.setImageResource(
+                        android.R.drawable.ic_menu_myplaces
+                );
+
+            } else if ("Secretario".equalsIgnoreCase(rol)) {
+
+                textRolUsuario.setText("Secretario de club");
+                imagenRol.setImageResource(
+                        android.R.drawable.ic_menu_edit
+                );
+
+            } else {
+
+                textRolUsuario.setText("Usuario");
+                imagenRol.setImageResource(
+                        R.mipmap.ic_launcher_round
+                );
+            }
+        }
+
+
         // Passing each menu ID as a set of Ids because each
         // menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
@@ -71,6 +128,25 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
+
+
+// Solo Admin puede acceder a las opciones administrativas
+        boolean esAdmin = "Admin".equalsIgnoreCase(rol);
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_clubes).setVisible(esAdmin);
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_categorias).setVisible(esAdmin);
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_comision_directiva).setVisible(esAdmin);
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_usuarios).setVisible(esAdmin);
+
+        navigationView.getMenu()
+                .findItem(R.id.nav_jugadores).setVisible(esAdmin);
 
 
         navigationView.setNavigationItemSelectedListener(item -> {

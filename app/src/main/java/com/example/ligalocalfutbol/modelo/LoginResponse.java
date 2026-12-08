@@ -9,6 +9,7 @@ public class LoginResponse {
     private String rol;
     private String email;
 
+
     public String getToken() {
         return token;
     }

@@ -8,6 +8,7 @@ public class SessionManager {
     private static final String PREFS_NAME = "sesion";
     private static final String KEY_TOKEN = "token";
     private static final String KEY_EMAIL = "email";
+    private static final String KEY_ROL = "rol";
 
     // Guardar token JWT
     public static void guardarToken(Context context, String token) {
@@ -40,6 +41,22 @@ public class SessionManager {
 
         return sp.getString(KEY_EMAIL, null);
     }
+
+
+    public static void guardarRol(Context context, String rol) {
+        SharedPreferences sp = context.getSharedPreferences(
+                PREFS_NAME, Context.MODE_PRIVATE);
+
+        sp.edit().putString(KEY_ROL, rol).apply();
+    }
+
+    public static String leerRol(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(
+                PREFS_NAME, Context.MODE_PRIVATE);
+
+        return sp.getString(KEY_ROL, null);
+    }
+
 
     // Cerrar sesión
     public static void cerrarSesion(Context context) {
