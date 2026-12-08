@@ -31,11 +31,46 @@
         android:label="@string/menu_jugadores"
         tools:layout="@layout/fragment_jugadores" />
 
+
     <fragment
         android:id="@+id/nav_comision_directiva"
         android:name="com.example.ligalocalfutbol.ui.comisionDirectiva.ComisionDirectivaFragment"
         android:label="@string/menu_comision_directiva"
-        tools:layout="@layout/fragment_comision_directiva" />
+        tools:layout="@layout/fragment_comision_directiva" >
+
+        <argument
+            android:name="idClub"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+        <action
+            android:id="@+id/action_comision_to_crearIntegrante"
+            app:destination="@id/nav_crear_integrante" />
+
+        <action
+            android:id="@+id/action_comision_to_detalleIntegrante"
+            app:destination="@id/nav_detalle_integrante" />
+
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/nav_crear_integrante"
+        android:name="com.example.ligalocalfutbol.ui.comisionDirectiva.CrearIntegranteFragment"
+        android:label="Comisión Directiva"
+        tools:layout="@layout/fragment_crear_integrante">
+
+        <argument
+            android:name="idClub"
+            app:argType="integer" />
+        <argument
+            android:name="nombreClub"
+            app:argType="string"
+            android:defaultValue="" />
+
+    </fragment>
+
 
     <fragment
         android:id="@+id/nav_usuarios"
@@ -63,6 +98,9 @@
             android:id="@+id/action_detalleClub_to_crearClub"
             app:destination="@id/nav_crear_club" />
 
+        <action
+            android:id="@+id/action_detalleClub_to_comision"
+            app:destination="@id/nav_comision_directiva" />
 
     </fragment>
 
@@ -78,6 +116,19 @@
             android:defaultValue="-1" />
 
     </fragment>
+
+
+    <fragment
+        android:id="@+id/nav_detalle_integrante"
+        android:name="com.example.ligalocalfutbol.ui.comisionDirectiva.DetalleIntegranteFragment"
+        android:label="Comisión Directiva">
+
+        <argument
+            android:name="idIntegrante"
+            app:argType="integer" />
+
+    </fragment>
+
 
 
 

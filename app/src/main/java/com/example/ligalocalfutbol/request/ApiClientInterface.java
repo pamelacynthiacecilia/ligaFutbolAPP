@@ -1,6 +1,10 @@
 package com.example.ligalocalfutbol.request;
+import com.example.ligalocalfutbol.modelo.ActualizarIntegranteRequest;
+import com.example.ligalocalfutbol.modelo.CambiarEstadoUsuarioRequest;
 import com.example.ligalocalfutbol.modelo.CambiarPasswordView;
 import com.example.ligalocalfutbol.modelo.Club;
+import com.example.ligalocalfutbol.modelo.ComisionDirectiva;
+import com.example.ligalocalfutbol.modelo.CrearIntegranteRequest;
 import com.example.ligalocalfutbol.modelo.LoginResponse;
 import com.example.ligalocalfutbol.modelo.LoginView;
 
@@ -13,6 +17,7 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.Multipart;
+import retrofit2.http.PATCH;
 import retrofit2.http.PUT;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
@@ -75,6 +80,50 @@ public interface ApiClientInterface {
             @Path("id") int id
     );
 
+    //COMISIÓN DIRECTIVA
+
+    // Obtener todos los integrantes de comisiones directivas
+    @GET("api/comisionDirectiva/obtenerTodos")
+    Call<List<ComisionDirectiva>> obtenerTodasComisiones(
+            @Header("Authorization") String token
+    );
+
+    // Obtener integrantes de un club específico
+    @GET("api/comisionDirectiva/club/{idClub}")
+    Call<List<ComisionDirectiva>> obtenerComisionPorClub(
+            @Header("Authorization") String token,
+            @Path("idClub") int idClub
+    );
+
+
+    @POST("api/comisionDirectiva/crear")
+    Call<ComisionDirectiva> crearIntegrante(
+            @Header("Authorization") String token,
+            @Body CrearIntegranteRequest integrante
+    );
+
+
+    // Obtener detalle de un integrante
+    @GET("api/comisionDirectiva/obtener/{id}")
+    Call<ComisionDirectiva> obtenerIntegrantePorId(
+            @Header("Authorization") String token,
+            @Path("id") int id
+    );
+
+    // Actualizar integrante
+    @PUT("api/comisionDirectiva/actualizar/{id}")
+    Call<ComisionDirectiva> actualizarIntegrante(
+            @Header("Authorization") String token,
+            @Path("id") int id,
+            @Body ActualizarIntegranteRequest integrante
+    );
+
+    @PATCH("api/comisionDirectiva/actualizarEstado/{id}")
+    Call<ComisionDirectiva> cambiarEstadoIntegrante(
+            @Header("Authorization") String token,
+            @Path("id") int id,
+            @Body CambiarEstadoUsuarioRequest solicitud
+    );
 }
 
 

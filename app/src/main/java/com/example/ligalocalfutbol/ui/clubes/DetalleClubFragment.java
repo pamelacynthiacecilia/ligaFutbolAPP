@@ -98,6 +98,7 @@ public class DetalleClubFragment extends Fragment {
                     R.color.dialog_secundario
             );
 
+
             // Estilo del encabezado
             String textoTitulo = "Inactivar club";
 
@@ -152,6 +153,29 @@ public class DetalleClubFragment extends Fragment {
                     .setTextColor(colorSecundario);
         });
 
+
+        // Navegar a la comisión directiva del club
+        binding.btnVerComisionDirectiva.setOnClickListener(v -> {
+
+            int idClub = requireArguments().getInt("idClub", -1);
+
+            if (idClub > 0) {
+
+                Bundle argumentos = new Bundle();
+                argumentos.putInt("idClub", idClub);
+                argumentos.putString(
+                        "nombreClub",
+                        binding.textNombreClubDetalle.getText().toString()
+
+                );
+
+                NavHostFragment.findNavController(this)
+                        .navigate(
+                                R.id.action_detalleClub_to_comision,
+                                argumentos
+                        );
+            }
+        });
 
 
         // Observar datos del club
