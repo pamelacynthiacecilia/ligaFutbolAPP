@@ -23,7 +23,17 @@
         android:id="@+id/nav_categorias"
         android:name="com.example.ligalocalfutbol.ui.categorias.CategoriasFragment"
         android:label="@string/menu_categorias"
-        tools:layout="@layout/fragment_categorias" />
+        tools:layout="@layout/fragment_categorias">
+    <action
+        android:id="@+id/action_nav_categorias_to_crearCategoriaFragment"
+        app:destination="@id/crearCategoriaFragment" />
+
+    <action
+        android:id="@+id/action_nav_categorias_to_detalleCategoriaFragment"
+        app:destination="@id/detalleCategoriaFragment" />
+
+
+    </fragment>
 
     <fragment
         android:id="@+id/nav_jugadores"
@@ -129,7 +139,21 @@
 
     </fragment>
 
+    <fragment
+        android:id="@+id/crearCategoriaFragment"
+        android:name="com.example.ligalocalfutbol.ui.categorias.CrearCategoriaFragment"
+        android:label="Nueva categoría" />
 
+    <fragment
+        android:id="@+id/detalleCategoriaFragment"
+        android:name="com.example.ligalocalfutbol.ui.categorias.DetalleCategoriaFragment"
+        android:label="Detalle de categoría">
+
+        <argument
+            android:name="idCategoria"
+            app:argType="integer" />
+
+    </fragment>
 
 
 </navigation>

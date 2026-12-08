@@ -1,66 +1,196 @@
 package com.example.ligalocalfutbol.ui.categorias;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.ligalocalfutbol.R;
+import com.example.ligalocalfutbol.request.SessionManager;
+import androidx.navigation.NavBackStackEntry;
+import androidx.navigation.fragment.NavHostFragment;
+import com.example.ligalocalfutbol.databinding.FragmentCategoriasBinding;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CategoriasFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class CategoriasFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentCategoriasBinding binding;
+    private CategoriasViewModel viewModel;
+    private CategoriasAdapter adapter;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    @Nullable
+    @Override
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-    public CategoriasFragment() {
-        // Required empty public constructor
-    }
+        binding = FragmentCategoriasBinding.inflate(
+                inflater,
+                container,
+                false
+        );
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CategoriasFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CategoriasFragment newInstance(String param1, String param2) {
-        CategoriasFragment fragment = new CategoriasFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(
+            @NonNull View view,
+            @Nullable Bundle savedInstanceState) {
+
+        super.onViewCreated(view, savedInstanceState);
+
+        viewModel = new ViewModelProvider(this)
+                .get(CategoriasViewModel.class);
+
+        // Configurar RecyclerView
+        adapter = new CategoriasAdapter();
+
+
+        adapter.setOnCategoriaClickListener(categoria -> {
+
+            Bundle args = new Bundle();
+            args.putInt("idCategoria", categoria.getId());
+
+            NavHostFragment.findNavController(this).navigate(
+                    R.id.action_nav_categorias_to_detalleCategoriaFragment,
+                    args
+            );
+        });
+
+        binding.recyclerCategorias.setLayoutManager(
+                new LinearLayoutManager(requireContext())
+        );
+
+        binding.recyclerCategorias.setAdapter(adapter);
+
+        // Observar categorías
+        viewModel.getCategorias().observe(
+                getViewLifecycleOwner(),
+                categorias -> {
+                    adapter.actualizarCategorias(categorias);
+                    actualizarEstadoPantalla();
+                }
+        );
+
+        // Observar carga
+        viewModel.getCargando().observe(
+                getViewLifecycleOwner(),
+                cargando -> actualizarEstadoPantalla()
+        );
+
+        // Observar errores
+        viewModel.getError().observe(
+                getViewLifecycleOwner(),
+                error -> actualizarEstadoPantalla()
+        );
+
+
+// Mostrar creación únicamente al Administrador
+        boolean esAdmin = "Admin".equalsIgnoreCase(
+                SessionManager.leerRol(requireContext())
+        );
+
+        binding.btnNuevaCategoria.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+// Navegar al formulario de creación
+        binding.btnNuevaCategoria.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(
+                        R.id.action_nav_categorias_to_crearCategoriaFragment
+                )
+        );
+
+// Escuchar si se creó una categoría
+        NavBackStackEntry entrada =
+                NavHostFragment.findNavController(this)
+                        .getCurrentBackStackEntry();
+
+        if (entrada != null) {
+
+            entrada.getSavedStateHandle()
+                    .<Boolean>getLiveData("categoriaCreada", false)
+                    .observe(getViewLifecycleOwner(), creada -> {
+
+                        if (!Boolean.TRUE.equals(creada)) {
+                            return;
+                        }
+
+                        entrada.getSavedStateHandle().set(
+                                "categoriaCreada",
+                                false
+                        );
+
+                        // Actualizar el RecyclerView desde la API
+                        viewModel.cargarCategorias();
+                    });
+
+
+            entrada.getSavedStateHandle()
+                    .<Boolean>getLiveData("categoriaModificada", false)
+                    .observe(getViewLifecycleOwner(), modificada -> {
+
+                        if (!Boolean.TRUE.equals(modificada)) {
+                            return;
+                        }
+
+                        entrada.getSavedStateHandle().set(
+                                "categoriaModificada", false
+                        );
+
+                        viewModel.cargarCategorias();
+                    });
+
         }
+
+        // Consultar la API
+        viewModel.cargarCategorias();
+    }
+
+    private void actualizarEstadoPantalla() {
+
+        boolean cargando = Boolean.TRUE.equals(
+                viewModel.getCargando().getValue()
+        );
+
+        String error = viewModel.getError().getValue();
+
+        boolean hayError =
+                error != null && !error.trim().isEmpty();
+
+        boolean sinCategorias =
+                viewModel.getCategorias().getValue() == null
+                        || viewModel.getCategorias().getValue().isEmpty();
+
+        binding.progressCategorias.setVisibility(
+                cargando ? View.VISIBLE : View.GONE
+        );
+
+        binding.textErrorCategorias.setVisibility(
+                !cargando && hayError ? View.VISIBLE : View.GONE
+        );
+
+        if (hayError) {
+            binding.textErrorCategorias.setText(error);
+        }
+
+        binding.textVacioCategorias.setVisibility(
+                !cargando && !hayError && sinCategorias
+                        ? View.VISIBLE
+                        : View.GONE
+        );
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_categorias, container, false);
+    public void onDestroyView() {
+        binding.recyclerCategorias.setAdapter(null);
+        binding = null;
+        super.onDestroyView();
     }
 }

@@ -2,6 +2,7 @@ package com.example.ligalocalfutbol.request;
 import com.example.ligalocalfutbol.modelo.ActualizarIntegranteRequest;
 import com.example.ligalocalfutbol.modelo.CambiarEstadoUsuarioRequest;
 import com.example.ligalocalfutbol.modelo.CambiarPasswordView;
+import com.example.ligalocalfutbol.modelo.Categoria;
 import com.example.ligalocalfutbol.modelo.Club;
 import com.example.ligalocalfutbol.modelo.ComisionDirectiva;
 import com.example.ligalocalfutbol.modelo.CrearIntegranteRequest;
@@ -124,6 +125,46 @@ public interface ApiClientInterface {
             @Path("id") int id,
             @Body CambiarEstadoUsuarioRequest solicitud
     );
+
+    //CATEGORIAS
+    @GET("api/categorias/obtenerTodos")
+    Call<List<Categoria>> obtenerCategorias(
+            @Header("Authorization") String token
+    );
+
+    // Consultar
+
+    @GET("api/categorias/obtener/{id}")
+    Call<Categoria> obtenerCategoriaPorId(
+            @Header("Authorization") String token,
+            @Path("id") int id
+    );
+
+
+    @DELETE("api/categorias/eliminar/{id}")
+    Call<Void> eliminarCategoria(
+            @Header("Authorization") String token,
+            @Path("id") int id
+    );
+
+
+    // Crear
+    @POST("api/categorias/crear")
+    Call<Categoria> crearCategoria(
+            @Header("Authorization") String token,
+            @Body Categoria categoria
+    );
+
+    // Actualizar
+    @PUT("api/categorias/actualizar/{id}")
+    Call<Categoria> actualizarCategoria(
+            @Header("Authorization") String token,
+            @Path("id") int id,
+            @Body Categoria categoria
+    );
+
+
+
 }
 
 
