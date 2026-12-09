@@ -109,6 +109,20 @@ public class DetalleClubFragment extends Fragment {
             if (club == null) {
                 return;
             }
+            boolean estaActivo = club.isEstado();
+
+            String textoTitulo = estaActivo
+                    ? "Inactivar club"
+                    : "Activar club";
+
+            String mensaje = estaActivo
+                    ? "¿Querés inactivar el club " + club.getNombre()
+                    + "?\n\nEl club conservará su información y podrá reactivarse."
+                    : "¿Querés activar el club " + club.getNombre() + "?";
+
+            String textoBoton = estaActivo
+                    ? "Inactivar"
+                    : "Activar";
 
             int colorAdvertencia = ContextCompat.getColor(
                     requireContext(),
@@ -122,7 +136,6 @@ public class DetalleClubFragment extends Fragment {
 
 
             // Estilo del encabezado
-            String textoTitulo = "Inactivar club";
 
             SpannableString titulo =
                     new SpannableString(textoTitulo);
@@ -145,19 +158,11 @@ public class DetalleClubFragment extends Fragment {
             AlertDialog dialog =
                     new MaterialAlertDialogBuilder(requireContext())
                             .setTitle(titulo)
-                            .setMessage(
-                                    "¿Querés inactivar el club "
-                                            + club.getNombre()
-                                            + "?\n\n"
-                                            + "El club conservará su información "
-                                            + "y podrá reactivarse desde Editar club."
-                            )
+                            .setMessage(mensaje)
                             .setNegativeButton("Cancelar", null)
                             .setPositiveButton(
-                                    "Inactivar",
-                                    (d, which) -> {
-                                        viewModel.eliminarClub(club.getId());
-                                    }
+                                    textoBoton,
+                                    (d, which) -> viewModel.eliminarClub(club.getId())
                             )
                             .create();
 
@@ -197,6 +202,27 @@ public class DetalleClubFragment extends Fragment {
                                 argumentos
                         );
             }
+        });
+
+
+        // Navegar al listado de jugadores del club
+        binding.btnVerJugadores.setOnClickListener(v -> {
+
+            Club club = viewModel.getClub().getValue();
+
+            if (club == null || club.getId() <= 0) {
+                return;
+            }
+
+            Bundle argumentos = new Bundle();
+
+            argumentos.putInt("idClub", club.getId());
+            argumentos.putString("nombreClub", club.getNombre());
+
+            NavHostFragment.findNavController(this).navigate(
+                    R.id.action_detalleClub_to_jugadores,
+                    argumentos
+            );
         });
 
 
@@ -243,7 +269,7 @@ public class DetalleClubFragment extends Fragment {
 
                         Toast.makeText(
                                 requireContext(),
-                                "El club se inactivo correctamente.",
+                                "El estado del club se actualizó correctamente.",
                                 Toast.LENGTH_LONG
                         ).show();
 
@@ -360,6 +386,12 @@ public class DetalleClubFragment extends Fragment {
         );
 
         Club club = viewModel.getClub().getValue();
+        if (club != null) {
+            binding.btnInactivarClub.setText(
+                    club.isEstado() ? "Inactivar club" : "Activar club"
+            );
+        }
+
         String error = viewModel.getError().getValue();
 
         // Obtener rol del usuario autenticado
@@ -389,9 +421,13 @@ public class DetalleClubFragment extends Fragment {
                 esAdmin && permitirAcciones
         );
 
-        // Consultar Comisión Directiva: todos los usuarios autenticados
+        // Consultar Comisión Directiva: todos los roles autenticados
         binding.btnVerComisionDirectiva.setVisibility(View.VISIBLE);
         binding.btnVerComisionDirectiva.setEnabled(permitirAcciones);
+
+        // Consultar jugadores: todos los roles autenticados
+        binding.btnVerJugadores.setVisibility(View.VISIBLE);
+        binding.btnVerJugadores.setEnabled(permitirAcciones);
 
         // Indicador de carga
         binding.progressDetalleClub.setVisibility(

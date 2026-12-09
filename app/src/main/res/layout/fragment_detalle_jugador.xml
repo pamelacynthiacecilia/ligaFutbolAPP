@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:fillViewport="true"
+    android:background="@color/liga_blanco">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ProgressBar
+            android:id="@+id/progressDetalleJugador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/imagenPerfilDetalle"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:src="@android:drawable/ic_menu_myplaces"
+            android:scaleType="centerCrop"
+            android:contentDescription="Fotografía del jugador" />
+
+        <TextView
+            android:id="@+id/textNombreDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/liga_negro" />
+
+        <TextView
+            android:id="@+id/textDniDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="@color/liga_negro"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textFechaNacDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/liga_negro"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textClubDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/liga_negro"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textCategoriaDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/liga_negro"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textEstadoDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/liga_negro"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textPaseDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/liga_negro"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/textErrorDetalleJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="@color/liga_rojo"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnEditarJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:text="Editar jugador"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro"
+            android:visibility="gone" />
+
+        <!-- Modificar disponibilidad de pase: solo Presidente autorizado -->
+        <Button
+            android:id="@+id/btnModificarDispPase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="48dp"
+            android:text="Modificar disponibilidad de pase"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro"
+            android:visibility="gone" />
+
+
+    </LinearLayout>
+
+</ScrollView>

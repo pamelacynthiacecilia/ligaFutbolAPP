@@ -1,22 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.jugadores.JugadoresFragment">
+    android:orientation="vertical"
+    android:background="@color/liga_blanco"
+    android:padding="16dp">
 
-    <TextView
-        android:id="@+id/text_jugadores"
+    <!-- Encabezado -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/textTituloJugadores"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Jugadores"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/liga_negro" />
+
+        <Button
+            android:id="@+id/btnNuevoJugador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+ Nuevo"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Nombre del club -->
+    <TextView
+        android:id="@+id/textClubJugadores"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:text="Jugadores del club"
+        android:textSize="16sp"
+        android:textColor="@color/liga_negro" />
+
+    <!-- Buscador -->
+    <EditText
+        android:id="@+id/editBuscarJugador"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:hint="Buscar por nombre o DNI..."
+        android:inputType="text"
+        android:singleLine="true"
+        android:textSize="16sp"
+        android:textColor="@color/liga_negro"
+        android:textColorHint="#757575" />
+
+    <!-- Área de resultados -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp">
+
+        <!-- Listado -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerJugadores"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="12dp" />
+
+        <!-- Indicador de carga -->
+        <ProgressBar
+            android:id="@+id/progressJugadores"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+
+        <!-- Mensaje de error o lista vacía -->
+        <TextView
+            android:id="@+id/textMensajeJugadores"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="20dp"
+            android:text="No hay jugadores registrados."
+            android:textSize="16sp"
+            android:textColor="@color/liga_negro"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</LinearLayout>

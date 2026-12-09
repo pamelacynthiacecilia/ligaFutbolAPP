@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/liga_blanco"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Encabezado -->
+        <TextView
+            android:id="@+id/textTituloCrearJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nuevo jugador"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/liga_negro" />
+
+        <TextView
+            android:id="@+id/textDescripcionCrearJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Completá los datos para registrar un jugador."
+            android:textSize="16sp"
+            android:textColor="@color/liga_negro" />
+
+
+        <!-- Fotografía de perfil -->
+        <ImageView
+            android:id="@+id/imagePerfilNuevoJugador"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_menu_myplaces"
+            android:contentDescription="Fotografía del jugador" />
+
+        <Button
+            android:id="@+id/btnSeleccionarImagenJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Seleccionar fotografía"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Opcional. JPG o PNG, máximo 2 MB."
+            android:textSize="13sp"
+            android:textColor="#757575" />
+
+        <!-- Club seleccionado -->
+        <TextView
+            android:id="@+id/textClubCrearJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Club seleccionado"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/liga_negro" />
+
+        <!-- Nombre -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Nombre *"
+            android:textColor="@color/liga_negro" />
+
+        <EditText
+            android:id="@+id/editNombreJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre"
+            android:inputType="textCapWords"
+            android:maxLength="100"
+            android:singleLine="true"
+            android:textColor="@color/liga_negro" />
+
+        <!-- Apellido -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Apellido *"
+            android:textColor="@color/liga_negro" />
+
+        <EditText
+            android:id="@+id/editApellidoJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Apellido"
+            android:inputType="textCapWords"
+            android:maxLength="100"
+            android:singleLine="true"
+            android:textColor="@color/liga_negro" />
+
+        <!-- Fecha de nacimiento -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Fecha de nacimiento *"
+            android:textColor="@color/liga_negro" />
+
+        <EditText
+            android:id="@+id/editFechaNacJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Seleccionar fecha"
+            android:focusable="false"
+            android:clickable="true"
+            android:inputType="none"
+            android:textColor="@color/liga_negro" />
+
+        <!-- DNI -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="DNI"
+            android:textColor="@color/liga_negro" />
+
+        <EditText
+            android:id="@+id/editDniJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Documento (opcional)"
+            android:inputType="number"
+            android:maxLength="20"
+            android:singleLine="true"
+            android:textColor="@color/liga_negro" />
+
+        <!-- Categoría -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Categoría *"
+            android:textColor="@color/liga_negro" />
+
+        <Spinner
+            android:id="@+id/spinnerCategoriaJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Seleccioná una categoría según la edad del jugador."
+            android:textSize="13sp"
+            android:textColor="#757575" />
+
+        <!-- Errores -->
+        <TextView
+            android:id="@+id/textErrorCrearJugador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="#B00020"
+            android:visibility="gone" />
+
+        <!-- Carga -->
+        <ProgressBar
+            android:id="@+id/progressCrearJugador"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <!-- Acciones -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="24dp">
+
+            <Button
+                android:id="@+id/btnCancelarJugador"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancelar"
+                android:textColor="@color/liga_negro"
+                app:backgroundTint="@color/liga_blanco" />
+
+            <Button
+                android:id="@+id/btnGuardarJugador"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Guardar jugador"
+                android:textColor="@color/liga_blanco"
+                app:backgroundTint="@color/liga_negro" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

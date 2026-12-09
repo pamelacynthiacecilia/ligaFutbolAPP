@@ -6,10 +6,12 @@ import com.example.ligalocalfutbol.modelo.Categoria;
 import com.example.ligalocalfutbol.modelo.Club;
 import com.example.ligalocalfutbol.modelo.ComisionDirectiva;
 import com.example.ligalocalfutbol.modelo.CrearIntegranteRequest;
+import com.example.ligalocalfutbol.modelo.Jugador;
 import com.example.ligalocalfutbol.modelo.LoginResponse;
 import com.example.ligalocalfutbol.modelo.LoginView;
 
 import java.util.List;
+import java.util.Map;
 
 import okhttp3.MultipartBody;
 import retrofit2.Call;
@@ -161,6 +163,85 @@ public interface ApiClientInterface {
             @Header("Authorization") String token,
             @Path("id") int id,
             @Body Categoria categoria
+    );
+
+
+    // JUGADORES
+
+    // Obtener todos los jugadores
+    @GET("api/jugadores/obtenerTodos")
+    Call<List<Jugador>> obtenerTodosJugadores(
+            @Header("Authorization") String token
+    );
+
+    // Obtener jugador por ID
+    @GET("api/jugadores/obtener/{id}")
+    Call<Jugador> obtenerJugadorPorId(
+            @Header("Authorization") String token,
+            @Path("id") int id
+    );
+
+    // Obtener jugadores de un club
+    @GET("api/jugadores/club/{idClub}")
+    Call<List<Jugador>> obtenerJugadoresPorClub(
+            @Header("Authorization") String token,
+            @Path("idClub") int idClub
+    );
+
+    // Buscar jugadores por DNI
+    @GET("api/jugadores/dni/{dni}")
+    Call<List<Jugador>> obtenerJugadoresPorDni(
+            @Header("Authorization") String token,
+            @Path("dni") String dni
+    );
+
+    // Obtener jugadores por categoría
+    @GET("api/jugadores/categoria/{idCategoria}")
+    Call<List<Jugador>> obtenerJugadoresPorCategoria(
+            @Header("Authorization") String token,
+            @Path("idCategoria") int idCategoria
+    );
+
+
+    // Crear un nuevo jugador
+    @POST("api/jugadores/crear")
+    Call<Jugador> crearJugador(
+            @Header("Authorization") String token,
+            @Body Jugador jugador
+    );
+
+
+    // Subir fotografía de perfil del jugador
+    @Multipart
+    @POST("api/jugadores/{id}/imagenPerfil")
+    Call<Void> subirImagenPerfilJugador(
+            @Header("Authorization") String token,
+            @Path("id") int id,
+            @Part MultipartBody.Part archivo
+    );
+
+
+    @PUT("api/jugadores/actualizar/{id}")
+    Call<Jugador> actualizarJugador(
+            @Header("Authorization") String token,
+            @Path("id") int id,
+            @Body Jugador jugador
+    );
+
+
+    // Consultar si el Presidente puede modificar el pase
+    @GET("api/jugadores/puedeModificarDispPase/{id}")
+    Call<Boolean> puedeModificarDispPase(
+            @Header("Authorization") String token,
+            @Path("id") int idJugador
+    );
+
+    // Modificar disponibilidad de pase
+    @PUT("api/jugadores/actualizarDispPase/{id}")
+    Call<Void> actualizarDispPase(
+            @Header("Authorization") String token,
+            @Path("id") int idJugador,
+            @Body Map<String, String> datos
     );
 
 

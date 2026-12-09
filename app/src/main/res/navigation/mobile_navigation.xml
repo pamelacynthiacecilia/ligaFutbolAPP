@@ -39,8 +39,45 @@
         android:id="@+id/nav_jugadores"
         android:name="com.example.ligalocalfutbol.ui.jugadores.JugadoresFragment"
         android:label="@string/menu_jugadores"
-        tools:layout="@layout/fragment_jugadores" />
+        tools:layout="@layout/fragment_jugadores">
 
+        <argument
+            android:name="idClub"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+        <argument
+            android:name="nombreClub"
+            app:argType="string"
+            android:defaultValue="" />
+
+        <action
+            android:id="@+id/action_jugadores_to_detalleJugador"
+            app:destination="@id/detalleJugadorFragment" />
+
+        <action
+            android:id="@+id/action_jugadores_to_crearJugador"
+            app:destination="@id/nav_crear_jugador" />
+
+    </fragment>
+
+    <!-- Crear nuevo jugador -->
+    <fragment
+        android:id="@+id/nav_crear_jugador"
+        android:name="com.example.ligalocalfutbol.ui.jugadores.CrearJugadorFragment"
+        android:label="Nuevo jugador"
+        tools:layout="@layout/fragment_crear_jugador">
+
+        <argument
+            android:name="idClub"
+            app:argType="integer" />
+
+        <argument
+            android:name="idJugador"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/nav_comision_directiva"
@@ -112,6 +149,12 @@
             android:id="@+id/action_detalleClub_to_comision"
             app:destination="@id/nav_comision_directiva" />
 
+        <!-- Navegar desde DetalleClub hacia Jugadores -->
+        <action
+            android:id="@+id/action_detalleClub_to_jugadores"
+            app:destination="@id/nav_jugadores" />
+
+
     </fragment>
 
     <fragment
@@ -155,6 +198,24 @@
             app:argType="integer" />
 
     </fragment>
+
+
+     <fragment
+        android:id="@+id/detalleJugadorFragment"
+        android:name="com.example.ligalocalfutbol.ui.jugadores.DetalleJugadorFragment"
+        android:label="Detalle del jugador">
+
+        <argument
+            android:name="idJugador"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+         <action
+             android:id="@+id/action_detalleJugador_to_editarJugador"
+             app:destination="@id/nav_crear_jugador" />
+
+
+     </fragment>
 
 
 </navigation>

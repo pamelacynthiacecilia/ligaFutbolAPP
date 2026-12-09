@@ -113,7 +113,6 @@
                 android:focusable="false"
                 android:clickable="true"
                 android:inputType="none" />
-
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Estado -->
@@ -121,8 +120,6 @@
             android:id="@+id/switchEstadoClub"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/liga_blanco"
-            app:backgroundTint="@color/liga_negro"
             android:layout_marginTop="20dp"
             android:minHeight="48dp"
             android:text="Club activo"

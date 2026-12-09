@@ -103,6 +103,16 @@
 
 
             <Button
+                android:id="@+id/btnVerJugadores"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ver jugadores"
+                android:textColor="@color/liga_blanco"
+                app:backgroundTint="@color/liga_negro" />
+
+
+            <Button
                 android:id="@+id/btnInactivarClub"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
