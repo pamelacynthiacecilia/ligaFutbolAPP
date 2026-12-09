@@ -168,6 +168,8 @@
             android:id="@+id/btnGuardarIntegrante"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro"
             android:layout_marginTop="24dp"
             android:minHeight="48dp"
             android:text="Guardar integrante" />

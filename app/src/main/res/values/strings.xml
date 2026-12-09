@@ -13,7 +13,7 @@
     <string name="menu_categorias">Categorías</string>
     <string name="menu_comision_directiva">Comisión Directiva</string>
     <string name="menu_usuarios">Usuarios</string>
-    <string name="menu_perfil">Mi perfil</string>
+    <string name="menu_perfil">Datos de perfil</string>
     <string name="menu_logout">Cerrar sesión</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

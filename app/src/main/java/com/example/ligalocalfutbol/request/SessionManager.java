@@ -9,6 +9,9 @@ public class SessionManager {
     private static final String KEY_TOKEN = "token";
     private static final String KEY_EMAIL = "email";
     private static final String KEY_ROL = "rol";
+    private static final String KEY_NOMBRE = "nombre";
+    private static final String KEY_APELLIDO = "apellido";
+
 
     // Guardar token JWT
     public static void guardarToken(Context context, String token) {
@@ -55,6 +58,38 @@ public class SessionManager {
                 PREFS_NAME, Context.MODE_PRIVATE);
 
         return sp.getString(KEY_ROL, null);
+    }
+
+
+    // Guardar nombre y apellido del usuario autenticado
+    public static void guardarDatosPerfil(
+            Context context,
+            String nombre,
+            String apellido) {
+
+        SharedPreferences sp = context.getSharedPreferences(
+                PREFS_NAME, Context.MODE_PRIVATE);
+
+        sp.edit()
+                .putString(KEY_NOMBRE, nombre)
+                .putString(KEY_APELLIDO, apellido)
+                .apply();
+    }
+
+    // Leer nombre del usuario
+    public static String leerNombre(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(
+                PREFS_NAME, Context.MODE_PRIVATE);
+
+        return sp.getString(KEY_NOMBRE, "");
+    }
+
+    // Leer apellido del usuario
+    public static String leerApellido(Context context) {
+        SharedPreferences sp = context.getSharedPreferences(
+                PREFS_NAME, Context.MODE_PRIVATE);
+
+        return sp.getString(KEY_APELLIDO, "");
     }
 
 

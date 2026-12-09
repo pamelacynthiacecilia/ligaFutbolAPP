@@ -12,4 +12,9 @@
     <color name="dialog_exito">#18794E</color>
     <color name="dialog_secundario">#596579</color>
 
+    <color name="liga_negro">#111111</color>
+    <color name="liga_blanco">#FFFFFF</color>
+    <color name="liga_rojo">#C62828</color>
+
+
 </resources>

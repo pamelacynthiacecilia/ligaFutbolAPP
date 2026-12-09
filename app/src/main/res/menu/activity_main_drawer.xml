@@ -8,44 +8,44 @@
 
         <item
             android:id="@+id/nav_home"
-            android:icon="@drawable/ic_menu_camera"
+            android:icon="@drawable/baseline_home_24"
             android:title="@string/menu_home" />
 
         <item
             android:id="@+id/nav_clubes"
-            android:icon="@drawable/ic_menu_gallery"
+            android:icon="@drawable/escudo"
             android:title="@string/menu_clubes" />
 
         <item
             android:id="@+id/nav_categorias"
-            android:icon="@drawable/ic_menu_gallery"
+            android:icon="@drawable/categorias"
             android:title="@string/menu_categorias" />
 
         <item
             android:id="@+id/nav_jugadores"
-            android:icon="@drawable/ic_menu_slideshow"
+            android:icon="@drawable/jugadores_uno"
             android:title="@string/menu_jugadores" />
 
         <item
             android:id="@+id/nav_comision_directiva"
-            android:icon="@drawable/ic_menu_slideshow"
+            android:icon="@drawable/comision"
             android:title="@string/menu_comision_directiva" />
 
         <item
             android:id="@+id/nav_usuarios"
-            android:icon="@drawable/ic_menu_slideshow"
+            android:icon="@drawable/usuario_admin"
             android:title="@string/menu_usuarios" />
 
         <item
             android:id="@+id/nav_perfil"
-            android:icon="@drawable/ic_menu_camera"
+            android:icon="@drawable/perfil"
             android:title="@string/menu_perfil" />
 
     </group>
 
     <item
         android:id="@+id/action_logout"
-        android:icon="@drawable/ic_menu_slideshow"
+        android:icon="@drawable/salir"
         android:title="@string/menu_logout"
         android:checkable="false" />
 

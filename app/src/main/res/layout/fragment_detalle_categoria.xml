@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fillViewport="true">
 
     <LinearLayout
@@ -81,12 +81,14 @@
             android:id="@+id/btnEditarCategoria"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/liga_negro"
             android:text="Editar categoría" />
 
         <Button
             android:id="@+id/btnGuardarCategoriaDetalle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@color/liga_negro"
             android:text="Guardar cambios"
             android:visibility="gone" />
 
@@ -94,6 +96,8 @@
             android:id="@+id/btnCancelarEdicionCategoria"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/liga_negro"
+            app:backgroundTint="@color/liga_blanco"
             android:text="Cancelar edición"
             android:visibility="gone" />
 
@@ -101,6 +105,8 @@
             android:id="@+id/btnEliminarCategoria"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_rojo"
             android:layout_marginTop="16dp"
             android:text="Eliminar categoría" />
 

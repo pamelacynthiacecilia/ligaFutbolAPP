@@ -1,16 +1,26 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.LigaLocalFutbol" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/purple_200</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_200</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+<resources>
+
+    <style name="Theme.LigaLocalFutbol"
+        parent="Theme.MaterialComponents.Light.NoActionBar">
+
+        <!-- Colores institucionales -->
+        <item name="colorPrimary">@color/liga_negro</item>
+        <item name="colorPrimaryVariant">@color/liga_negro</item>
+        <item name="colorOnPrimary">@color/liga_blanco</item>
+
+        <item name="colorSecondary">@color/liga_rojo</item>
+        <item name="colorSecondaryVariant">@color/liga_rojo</item>
+        <item name="colorOnSecondary">@color/liga_blanco</item>
+
+        <!-- Fondo y textos -->
+        <item name="colorSurface">@color/liga_blanco</item>
+        <item name="colorOnSurface">@color/liga_negro</item>
+        <item name="android:windowBackground">@color/liga_blanco</item>
+
+        <!-- Barra superior del sistema -->
+        <item name="android:statusBarColor">@color/liga_negro</item>
+        <item name="android:windowLightStatusBar">false</item>
+
     </style>
+
 </resources>

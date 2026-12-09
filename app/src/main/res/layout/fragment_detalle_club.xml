@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fillViewport="true">
 
     <LinearLayout
@@ -84,6 +84,8 @@
                 android:id="@+id/btnEditarClub"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/liga_blanco"
+                app:backgroundTint="@color/liga_negro"
                 android:layout_marginTop="24dp"
                 android:minHeight="48dp"
                 android:text="Editar club" />
@@ -93,6 +95,8 @@
                 android:id="@+id/btnVerComisionDirectiva"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/liga_blanco"
+                app:backgroundTint="@color/liga_negro"
                 android:layout_marginTop="12dp"
                 android:minHeight="48dp"
                 android:text="Ver comisión directiva" />
@@ -102,6 +106,8 @@
                 android:id="@+id/btnInactivarClub"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:textColor="@color/liga_blanco"
+                app:backgroundTint="@color/liga_rojo"
                 android:layout_marginTop="12dp"
                 android:minHeight="48dp"
                 android:text="Inactivar club" />

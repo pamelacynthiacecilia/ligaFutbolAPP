@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:fillViewport="true">
 
     <LinearLayout
@@ -79,12 +79,16 @@
 
         <Button
             android:id="@+id/btnGuardarCategoria"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Guardar categoría" />
 
         <Button
             android:id="@+id/btnCancelarCreacion"
+            android:textColor="@color/liga_negro"
+            app:backgroundTint="@color/liga_blanco"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Cancelar"

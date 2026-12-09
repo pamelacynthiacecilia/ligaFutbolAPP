@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
+    android:background="@color/liga_blanco"
     android:padding="16dp">
 
     <!-- Encabezado: título y botón Nuevo -->
@@ -25,6 +26,8 @@
         <Button
             android:id="@+id/btnNuevoClub"
             android:layout_width="wrap_content"
+            android:textColor="@color/liga_blanco"
+            app:backgroundTint="@color/liga_negro"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:minHeight="48dp"

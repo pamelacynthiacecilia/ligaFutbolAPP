@@ -100,6 +100,12 @@ public class LoginViewModel extends AndroidViewModel {
                                     usuario.getRol()
                             );
 
+                            SessionManager.guardarDatosPerfil(
+                                    getApplication(),
+                                    usuario.getNombre(),
+                                    usuario.getApellido()
+                            );
+
                             resultadoExito.setValue(usuario);
 
                         } else if (response.code() == 401) {

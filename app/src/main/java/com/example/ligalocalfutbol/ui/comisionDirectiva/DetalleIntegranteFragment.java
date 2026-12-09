@@ -61,6 +61,17 @@ public class DetalleIntegranteFragment extends Fragment {
                 ? getArguments().getString("nombreClub", "")
                 : "";
 
+
+        boolean esAdmin = "Admin".equalsIgnoreCase(
+                SessionManager.leerRol(requireContext())
+        );
+
+        // Solo Admin puede editar integrantes
+        binding.btnEditarIntegrante.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+
         // 3. Observar los datos del integrante
         viewModel.getIntegrante().observe(
                 getViewLifecycleOwner(),
@@ -382,13 +393,22 @@ public class DetalleIntegranteFragment extends Fragment {
         ComisionDirectiva integrante =
                 viewModel.getIntegrante().getValue();
 
+
+
         boolean tieneDatos = integrante != null;
 
         boolean disponible =
                 tieneDatos && !cargando && !guardando && !cambiandoEstado;
 
+        // Estado de acceso: solo Admin y cuentas asociadas
+
+        boolean esAdmin = "Admin".equalsIgnoreCase(
+                SessionManager.leerRol(requireContext())
+        );
+
         boolean permitirEdicion =
-                modoEdicion && disponible;
+                esAdmin && modoEdicion && disponible;
+
 
         // Indicador de actividad: GET, PUT o PATCH
         binding.progressDetalleIntegrante.setVisibility(
@@ -414,10 +434,6 @@ public class DetalleIntegranteFragment extends Fragment {
                 permitirEdicion && tieneCuenta
         );
 
-        // Estado de acceso: solo Admin y cuentas asociadas
-        boolean esAdmin = "Admin".equalsIgnoreCase(
-                SessionManager.leerRol(requireContext())
-        );
 
         boolean estadoConocido =
                 tieneCuenta && integrante.getActivo() != null;
@@ -438,22 +454,37 @@ public class DetalleIntegranteFragment extends Fragment {
                 disponible && estadoConocido
         );
 
-        // Alternar botones según el modo
+        // Alternar botones según el rol y el modo
         binding.btnEditarIntegrante.setVisibility(
-                modoEdicion ? View.GONE : View.VISIBLE
+                esAdmin && !modoEdicion
+                        ? View.VISIBLE
+                        : View.GONE
         );
 
         binding.btnGuardarCambiosIntegrante.setVisibility(
-                modoEdicion ? View.VISIBLE : View.GONE
+                esAdmin && modoEdicion
+                        ? View.VISIBLE
+                        : View.GONE
         );
 
         binding.btnCancelarEdicionIntegrante.setVisibility(
-                modoEdicion ? View.VISIBLE : View.GONE
+                esAdmin && modoEdicion
+                        ? View.VISIBLE
+                        : View.GONE
         );
 
-        binding.btnEditarIntegrante.setEnabled(disponible);
-        binding.btnGuardarCambiosIntegrante.setEnabled(disponible);
-        binding.btnCancelarEdicionIntegrante.setEnabled(!guardando && !cambiandoEstado);
+        binding.btnEditarIntegrante.setEnabled(
+                esAdmin && disponible
+        );
+
+        binding.btnGuardarCambiosIntegrante.setEnabled(
+                esAdmin && disponible
+        );
+
+        binding.btnCancelarEdicionIntegrante.setEnabled(
+                esAdmin && !guardando && !cambiandoEstado
+        );
+
     }
 
     @Override

@@ -22,6 +22,8 @@ import com.example.ligalocalfutbol.R;
 import com.example.ligalocalfutbol.request.ApiClient;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
+
+import com.example.ligalocalfutbol.request.SessionManager;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import android.content.DialogInterface;
 import android.graphics.Typeface;
@@ -60,9 +62,29 @@ public class DetalleClubFragment extends Fragment {
         viewModel = new ViewModelProvider(this)
                 .get(DetalleClubViewModel.class);
 
+
+        // Obtener el rol del usuario autenticado
+        boolean esAdmin = "Admin".equalsIgnoreCase(
+                SessionManager.leerRol(requireContext())
+        );
+
+        // Acciones exclusivas del Administrador
+        binding.btnEditarClub.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+        binding.btnInactivarClub.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+        // Todos los usuarios autenticados pueden
+        // consultar la Comisión Directiva del club
+        binding.btnVerComisionDirectiva.setVisibility(View.VISIBLE);
+
+
         // Configurar botón Editar club
         binding.btnEditarClub.setOnClickListener(v -> {
-
+            if (!esAdmin) return;
             int idClub = requireArguments().getInt("idClub", -1);
 
             if (idClub > 0) {
@@ -81,7 +103,7 @@ public class DetalleClubFragment extends Fragment {
 
         // Configurar botón Inactivar club
         binding.btnInactivarClub.setOnClickListener(v -> {
-
+            if (!esAdmin) return;
             Club club = viewModel.getClub().getValue();
 
             if (club == null) {
@@ -322,6 +344,7 @@ public class DetalleClubFragment extends Fragment {
                 : valor;
     }
 
+
     private void actualizarPantalla() {
 
         if (binding == null) {
@@ -336,28 +359,52 @@ public class DetalleClubFragment extends Fragment {
                 viewModel.getEliminando().getValue()
         );
 
-        boolean permitirAcciones =
-                !estaCargando
-                        && !estaEliminando
-                        && viewModel.getClub().getValue() != null;
-
-        binding.btnEditarClub.setEnabled(permitirAcciones);
-        binding.btnInactivarClub.setEnabled(permitirAcciones);
-
-
-
         Club club = viewModel.getClub().getValue();
         String error = viewModel.getError().getValue();
 
+        // Obtener rol del usuario autenticado
+        boolean esAdmin = "Admin".equalsIgnoreCase(
+                SessionManager.leerRol(requireContext())
+        );
+
+        boolean permitirAcciones =
+                !estaCargando
+                        && !estaEliminando
+                        && club != null;
+
+        // Acciones administrativas: solo Admin
+        binding.btnEditarClub.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+        binding.btnInactivarClub.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+        binding.btnEditarClub.setEnabled(
+                esAdmin && permitirAcciones
+        );
+
+        binding.btnInactivarClub.setEnabled(
+                esAdmin && permitirAcciones
+        );
+
+        // Consultar Comisión Directiva: todos los usuarios autenticados
+        binding.btnVerComisionDirectiva.setVisibility(View.VISIBLE);
+        binding.btnVerComisionDirectiva.setEnabled(permitirAcciones);
+
+        // Indicador de carga
         binding.progressDetalleClub.setVisibility(
                 estaCargando ? View.VISIBLE : View.GONE
         );
 
+        // Mostrar información del club
         binding.contenidoDetalleClub.setVisibility(
                 !estaCargando && club != null
                         ? View.VISIBLE : View.GONE
         );
 
+        // Mostrar errores
         binding.textErrorDetalleClub.setVisibility(
                 !estaCargando && error != null
                         ? View.VISIBLE : View.GONE
@@ -367,6 +414,7 @@ public class DetalleClubFragment extends Fragment {
             binding.textErrorDetalleClub.setText(error);
         }
     }
+
 
     @Override
     public void onDestroyView() {

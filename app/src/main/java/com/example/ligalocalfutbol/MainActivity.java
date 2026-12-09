@@ -61,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
         String rol = SessionManager.leerRol(this);
         String email = SessionManager.leerEmail(this);
 
-// Personalizar el encabezado del menú
+        // Personalizar el encabezado del menú
         if (navigationView.getHeaderCount() > 0) {
 
             View header = navigationView.getHeaderView(0);
@@ -85,21 +85,21 @@ public class MainActivity extends AppCompatActivity {
 
                 textRolUsuario.setText("Administrador de Liga");
                 imagenRol.setImageResource(
-                        R.mipmap.ic_launcher_round
+                 R.drawable.usuario_admin
                 );
 
             } else if ("Presidente".equalsIgnoreCase(rol)) {
 
                 textRolUsuario.setText("Presidente de club");
                 imagenRol.setImageResource(
-                        android.R.drawable.ic_menu_myplaces
+                        R.drawable.presidente
                 );
 
             } else if ("Secretario".equalsIgnoreCase(rol)) {
 
                 textRolUsuario.setText("Secretario de club");
                 imagenRol.setImageResource(
-                        android.R.drawable.ic_menu_edit
+                        R.drawable.secretario
                 );
 
             } else {
@@ -131,29 +131,49 @@ public class MainActivity extends AppCompatActivity {
 
 
 // Solo Admin puede acceder a las opciones administrativas
+
+        // VISIBILIDAD DEL MENÚ SEGÚN EL ROL
+
         boolean esAdmin = "Admin".equalsIgnoreCase(rol);
 
-        navigationView.getMenu()
-                .findItem(R.id.nav_clubes).setVisible(esAdmin);
+        boolean esDirectivo =
+                "Presidente".equalsIgnoreCase(rol)
+                        || "Secretario".equalsIgnoreCase(rol);
 
-        navigationView.getMenu()
-                .findItem(R.id.nav_categorias).setVisible(esAdmin);
+        Menu menu = navigationView.getMenu();
 
-        navigationView.getMenu()
-                .findItem(R.id.nav_comision_directiva).setVisible(esAdmin);
+        // Opciones comunes
+        menu.findItem(R.id.nav_home)
+                .setVisible(esAdmin || esDirectivo);
 
-        navigationView.getMenu()
-                .findItem(R.id.nav_usuarios).setVisible(esAdmin);
+        menu.findItem(R.id.nav_categorias)
+                .setVisible(esAdmin || esDirectivo);
 
-        navigationView.getMenu()
-                .findItem(R.id.nav_jugadores).setVisible(esAdmin);
+        // pantalla de perfil
+        menu.findItem(R.id.nav_perfil)
+                .setVisible(esAdmin || esDirectivo);
+
+
+        // Opciones del Administrador
+        menu.findItem(R.id.nav_clubes)
+                .setVisible(esAdmin || esDirectivo);
+
+        menu.findItem(R.id.nav_usuarios)
+                .setVisible(esAdmin);
+
+        // vistas específicas del club
+        menu.findItem(R.id.nav_jugadores)
+                .setVisible(false);
+
+        menu.findItem(R.id.nav_comision_directiva)
+                .setVisible(false);
+
+
 
 
         navigationView.setNavigationItemSelectedListener(item -> {
 
             int id = item.getItemId();
-
-
             if (id == R.id.action_logout) {
 
                 // Eliminar los datos de sesión
@@ -225,13 +245,6 @@ public class MainActivity extends AppCompatActivity {
                     );
                 }
         );
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        getMenuInflater().inflate(R.menu.main, menu);
-        return true;
     }
 
     @Override

@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.ligalocalfutbol.R;
 import com.example.ligalocalfutbol.databinding.FragmentComisionDirectivaBinding;
 import com.example.ligalocalfutbol.modelo.ComisionDirectiva;
+import com.example.ligalocalfutbol.request.SessionManager;
 
 import java.util.List;
 
@@ -55,6 +56,10 @@ public class ComisionDirectivaFragment extends Fragment {
         viewModel = new ViewModelProvider(this)
                 .get(ComisionDirectivaViewModel.class);
 
+        // Consultar el rol del usuario autenticado
+        boolean esAdmin = "Admin".equalsIgnoreCase(
+                SessionManager.leerRol(requireContext())
+        );
 
         int idClub = -1;
 
@@ -155,15 +160,22 @@ public class ComisionDirectivaFragment extends Fragment {
 
         viewModel.cargarComision(idClubSeleccionado);
 
-        // Permitir crear integrantes solamente desde un club seleccionado
-        binding.btnNuevoIntegrante.setVisibility(
-                idClub > 0 ? View.VISIBLE : View.GONE
-        );
 
+        // Crear integrantes: solo Admin y con club seleccionado
+        binding.btnNuevoIntegrante.setVisibility(
+                esAdmin && idClubSeleccionado > 0
+                        ? View.VISIBLE
+                        : View.GONE
+        );
 
 
         binding.btnNuevoIntegrante.setOnClickListener(v -> {
 
+            // Impedir la creación si no es Administrador
+            // o si no existe un club seleccionado
+            if (!esAdmin || idClubSeleccionado <= 0) {
+                return;
+            }
             Bundle argumentos = new Bundle();
 
             argumentos.putInt("idClub", idClubSeleccionado);

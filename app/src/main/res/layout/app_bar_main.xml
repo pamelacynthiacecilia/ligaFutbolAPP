@@ -15,8 +15,13 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:popupTheme="@style/Theme.LigaLocalFutbol.PopupOverlay" />
+            android:background="@color/liga_negro"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:titleTextColor="@color/liga_blanco"
+            app:navigationIconTint="@color/liga_blanco"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+
 
     </com.google.android.material.appbar.AppBarLayout>
 
