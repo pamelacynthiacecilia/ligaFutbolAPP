@@ -7,7 +7,7 @@ public class Jugador {
     private String apellido;
     private String fechaNac;
     private String dni;
-    private String dispPase;
+    private boolean dispPase;
     private String estado;
     private int idClub;
     private int idCategoria;
@@ -56,7 +56,7 @@ public class Jugador {
         return dni;
     }
 
-    public String getDispPase() {
+    public boolean getDispPase() {
         return dispPase;
     }
 

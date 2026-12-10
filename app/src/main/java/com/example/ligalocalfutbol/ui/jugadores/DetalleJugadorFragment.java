@@ -312,7 +312,7 @@ public class DetalleJugadorFragment extends Fragment {
                 "No - No disponible para pase"
         };
 
-        String disponibilidadActual = jugador.getDispPase();
+        String disponibilidadActual = jugador.getDispPase() ? "Sí" : "No";
 
         int seleccionInicial;
 
@@ -434,9 +434,12 @@ public class DetalleJugadorFragment extends Fragment {
                 "Estado: " + jugador.getEstado()
         );
 
+
         binding.textPaseDetalleJugador.setText(
-                "Disponibilidad de pase: " + jugador.getDispPase()
+                "Disponibilidad de pase: "
+                        + (jugador.getDispPase() ? "Sí" : "No")
         );
+
 
         // Fotografía del jugador
         String imagenPerfil = jugador.getImagenPerfil();

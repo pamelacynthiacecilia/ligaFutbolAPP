@@ -237,13 +237,21 @@ public interface ApiClientInterface {
     );
 
     // Modificar disponibilidad de pase
+
     @PUT("api/jugadores/actualizarDispPase/{id}")
     Call<Void> actualizarDispPase(
             @Header("Authorization") String token,
             @Path("id") int idJugador,
-            @Body Map<String, String> datos
+            @Body Map<String, Boolean> datos
     );
 
+
+
+    @GET("api/jugadores/puedeConsultarClub/{idClub}")
+    Call<Boolean> puedeConsultarClub(
+            @Header("Authorization") String token,
+            @Path("idClub") int idClub
+    );
 
 
 }

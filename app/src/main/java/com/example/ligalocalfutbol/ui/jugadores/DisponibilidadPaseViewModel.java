@@ -155,7 +155,6 @@ public class DisponibilidadPaseViewModel extends AndroidViewModel {
     }
 
     // 2. ACTUALIZAR DISPONIBILIDAD DE PASE
-
     public void actualizarDisponibilidad(
             int idJugador,
             String disponibilidad) {
@@ -193,8 +192,14 @@ public class DisponibilidadPaseViewModel extends AndroidViewModel {
         actualizado.setValue(null);
 
         // Construir únicamente el dato requerido por la API
-        Map<String, String> datos = new HashMap<>();
-        datos.put("dispPase", disponibilidad);
+
+        // Convertir "Sí" o "No" a boolean
+        boolean disponible = "Sí".equals(disponibilidad);
+
+        // Construir el cuerpo de la petición
+        Map<String, Boolean> datos = new HashMap<>();
+        datos.put("dispPase", disponible);
+
 
         // Enviar actualización
         ApiClient.getApiClientInterface()

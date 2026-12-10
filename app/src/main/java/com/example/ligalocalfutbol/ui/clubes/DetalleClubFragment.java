@@ -289,22 +289,42 @@ public class DetalleClubFragment extends Fragment {
                 }
         );
 
+        viewModel.getPuedeConsultarJugadores().observe(
+                getViewLifecycleOwner(),
+                permitido -> actualizarPantalla()
+        );
+
     }
+
 
 
     @Override
     public void onResume() {
         super.onResume();
 
-        // Obtener ID del club seleccionado
         int idClub = requireArguments().getInt("idClub", -1);
 
-        // Recuperar los datos actuales desde la API
         if (viewModel != null && idClub > 0) {
+
             viewModel.obtenerClub(idClub);
+
+            boolean esAdmin = "Admin".equalsIgnoreCase(
+                    SessionManager.leerRol(requireContext())
+            );
+
+            if (!esAdmin) {
+
+                String token = SessionManager.leerToken(
+                        requireContext()
+                );
+
+                viewModel.consultarAccesoJugadores(
+                        idClub,
+                        token == null ? null : "Bearer " + token
+                );
+            }
         }
     }
-
 
     private void mostrarClub(Club club) {
 
@@ -370,7 +390,6 @@ public class DetalleClubFragment extends Fragment {
                 : valor;
     }
 
-
     private void actualizarPantalla() {
 
         if (binding == null) {
@@ -425,9 +444,24 @@ public class DetalleClubFragment extends Fragment {
         binding.btnVerComisionDirectiva.setVisibility(View.VISIBLE);
         binding.btnVerComisionDirectiva.setEnabled(permitirAcciones);
 
-        // Consultar jugadores: todos los roles autenticados
-        binding.btnVerJugadores.setVisibility(View.VISIBLE);
-        binding.btnVerJugadores.setEnabled(permitirAcciones);
+        // Consultar listado de jugadores: solo Admin
+
+        // Admin puede consultar cualquier club.
+        // Presidente y Secretario solo su propio club.
+        boolean puedeVerJugadores =
+                esAdmin ||
+                        Boolean.TRUE.equals(
+                                viewModel.getPuedeConsultarJugadores().getValue()
+                        );
+
+        binding.btnVerJugadores.setVisibility(
+                puedeVerJugadores ? View.VISIBLE : View.GONE
+        );
+
+        binding.btnVerJugadores.setEnabled(
+                puedeVerJugadores && permitirAcciones
+        );
+
 
         // Indicador de carga
         binding.progressDetalleClub.setVisibility(

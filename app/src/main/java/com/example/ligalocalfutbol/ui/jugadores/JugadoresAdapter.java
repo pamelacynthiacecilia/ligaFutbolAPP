@@ -85,7 +85,7 @@ public class JugadoresAdapter
         );
 
         holder.textDispPaseJugador.setText(
-                "Disponibilidad de pase: " + jugador.getDispPase()
+                "Disponibilidad de pase: " + (jugador.getDispPase()? "Sí" : "No")
         );
 
         // Imagen provisional hasta incorporar la foto real

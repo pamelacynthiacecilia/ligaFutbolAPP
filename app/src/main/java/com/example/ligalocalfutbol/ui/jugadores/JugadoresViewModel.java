@@ -12,6 +12,7 @@ import com.example.ligalocalfutbol.request.ApiClient;
 import com.example.ligalocalfutbol.request.SessionManager;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import retrofit2.Call;
@@ -32,6 +33,15 @@ public class JugadoresViewModel extends AndroidViewModel {
     private final MutableLiveData<String> error =
             new MutableLiveData<>();
 
+    private final MutableLiveData<List<Jugador>> resultadoDni =
+            new MutableLiveData<>();
+
+    private final MutableLiveData<Boolean> buscandoDni =
+            new MutableLiveData<>(false);
+
+    private final MutableLiveData<String> errorDni =
+            new MutableLiveData<>();
+
     public JugadoresViewModel(@NonNull Application application) {
         super(application);
     }
@@ -47,6 +57,18 @@ public class JugadoresViewModel extends AndroidViewModel {
 
     public LiveData<String> getError() {
         return error;
+    }
+
+    public LiveData<List<Jugador>> getResultadoDni() {
+        return resultadoDni;
+    }
+
+    public LiveData<Boolean> getBuscandoDni() {
+        return buscandoDni;
+    }
+
+    public LiveData<String> getErrorDni() {
+        return errorDni;
     }
 
     // Consultar jugadores de un club o de toda la liga
@@ -144,4 +166,94 @@ public class JugadoresViewModel extends AndroidViewModel {
             }
         });
     }
+
+
+    public void buscarPorDni(String dni, String token) {
+
+        resultadoDni.setValue(null);
+        errorDni.setValue(null);
+
+        dni = dni == null ? "" : dni.trim();
+
+        if (dni.isEmpty() || !dni.matches("\\d+")) {
+            errorDni.setValue("Ingresá un DNI válido.");
+            return;
+        }
+
+        if (Boolean.TRUE.equals(buscandoDni.getValue())) {
+            return;
+        }
+
+        if (token == null || token.trim().isEmpty()) {
+            errorDni.setValue("No hay una sesión activa.");
+            return;
+        }
+
+        token = token.trim();
+
+        String autorizacion = token.regionMatches(
+                true, 0, "Bearer ", 0, 7
+        ) ? token : "Bearer " + token;
+
+        buscandoDni.setValue(true);
+
+        ApiClient.getApiClientInterface()
+                .obtenerJugadoresPorDni(autorizacion, dni)
+                .enqueue(new Callback<List<Jugador>>() {
+
+                    @Override
+                    public void onResponse(
+                            @NonNull Call<List<Jugador>> call,
+                            @NonNull Response<List<Jugador>> response) {
+
+                        buscandoDni.setValue(false);
+
+                        if (response.isSuccessful()) {
+
+                            List<Jugador> jugadores = response.body();
+
+                            resultadoDni.setValue(
+                                    jugadores != null
+                                            ? jugadores
+                                            : Collections.emptyList()
+                            );
+
+                        } else if (response.code() == 401) {
+
+                            errorDni.setValue("La sesión ha expirado.");
+
+                        } else if (response.code() == 403) {
+
+                            errorDni.setValue(
+                                    "No tenés permiso para realizar esta búsqueda."
+                            );
+
+                        } else if (response.code() == 404) {
+
+                            resultadoDni.setValue(Collections.emptyList());
+
+                        } else {
+
+                            errorDni.setValue(
+                                    "No se pudo consultar el jugador. HTTP "
+                                            + response.code()
+                            );
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            @NonNull Call<List<Jugador>> call,
+                            @NonNull Throwable t) {
+
+                        buscandoDni.setValue(false);
+
+                        errorDni.setValue(
+                                "No se pudo conectar con la API: "
+                                        + t.getMessage()
+                        );
+                    }
+                });
+    }
+
 }

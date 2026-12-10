@@ -1,4 +1,3 @@
-
 package com.example.ligalocalfutbol.ui.comisionDirectiva;
 
 import android.os.Bundle;
@@ -64,12 +63,19 @@ public class ComisionDirectivaFragment extends Fragment {
         int idClub = -1;
 
         // Recuperar los datos del club seleccionado
+        String nombreClub = "";
+
         if (getArguments() != null) {
+
             idClub = getArguments().getInt("idClub", -1);
-            String nombreClub = getArguments().getString("nombreClub", "");
+
+            nombreClub = getArguments().getString(
+                    "nombreClub", ""
+            );
+
             if (!nombreClub.trim().isEmpty()) {
                 binding.textTituloComision.setText(nombreClub);
-            };
+            }
         }
 
         final int idClubSeleccionado = idClub;
@@ -99,11 +105,14 @@ public class ComisionDirectivaFragment extends Fragment {
         );
 
         // 2. Configurar RecyclerView y Adapter
-        adapter = new ComisionDirectivaAdapter();
+        adapter = new ComisionDirectivaAdapter(
+                esAdmin,
+                nombreClub
+        );
 
         adapter.setOnIntegranteClickListener(integrante -> {
 
-            if (integrante.getId() == null) {
+            if (!esAdmin) {
                 return;
             }
 

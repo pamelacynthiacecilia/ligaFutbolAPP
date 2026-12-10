@@ -46,12 +46,15 @@
 
     </LinearLayout>
 
-    <!-- Flecha que indica acceso al detalle -->
+    <!-- Flecha de acceso al detalle: solo Admin -->
     <TextView
+        android:id="@+id/textFlechaDetalle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="›"
         android:textSize="28sp"
-        android:importantForAccessibility="no" />
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
 
 </LinearLayout>

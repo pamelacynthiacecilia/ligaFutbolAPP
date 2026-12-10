@@ -1,6 +1,7 @@
 package com.example.ligalocalfutbol.ui.comisionDirectiva;
 
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -17,6 +18,20 @@ public class ComisionDirectivaAdapter
 
     private final List<ComisionDirectiva> integrantes = new ArrayList<>();
 
+    // Datos recibidos desde el Fragment
+    private final boolean esAdmin;
+    private final String nombreClub;
+
+    private OnIntegranteClickListener listener;
+
+    public ComisionDirectivaAdapter(
+            boolean esAdmin,
+            String nombreClub) {
+
+        this.esAdmin = esAdmin;
+        this.nombreClub = nombreClub != null ? nombreClub : "";
+    }
+
     // Actualizar datos del listado
     public void actualizarIntegrantes(List<ComisionDirectiva> nuevaLista) {
 
@@ -29,11 +44,11 @@ public class ComisionDirectivaAdapter
         notifyDataSetChanged();
     }
 
-    // Crear la vista de cada integrante
     @NonNull
     @Override
     public IntegranteViewHolder onCreateViewHolder(
-            @NonNull ViewGroup parent, int viewType) {
+            @NonNull ViewGroup parent,
+            int viewType) {
 
         ItemIntegranteComisionBinding binding =
                 ItemIntegranteComisionBinding.inflate(
@@ -45,36 +60,70 @@ public class ComisionDirectivaAdapter
         return new IntegranteViewHolder(binding);
     }
 
-    // Asignar los datos a cada vista
     @Override
     public void onBindViewHolder(
-            @NonNull IntegranteViewHolder holder, int position) {
+            @NonNull IntegranteViewHolder holder,
+            int position) {
 
         ComisionDirectiva integrante = integrantes.get(position);
 
+        // Nombre y apellido
         holder.binding.textNombreIntegrante.setText(
                 mostrar(integrante.getNombre()) + " " +
                         mostrar(integrante.getApellido())
         );
 
+        // Cargo
         holder.binding.textPuestoIntegrante.setText(
                 "Cargo: " + mostrar(integrante.getPuesto())
         );
 
+        // Mostrar nombre del club en lugar del ID
         holder.binding.textClubIntegrante.setText(
-                "Club ID: " + integrante.getIdClub()
+                "Club: " + mostrar(nombreClub)
         );
 
+
+        // Información de contacto: solo Admin
         holder.binding.textContactoIntegrante.setText(
                 "DNI: " + mostrar(integrante.getDni()) +
                         "  |  Tel: " + mostrar(integrante.getTelefono())
         );
-        //fila seleccionable
-        holder.itemView.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onClick(integrante);
-            }
-        });
+
+        holder.binding.textContactoIntegrante.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+        // Flecha de navegación: solo Admin
+        holder.binding.textFlechaDetalle.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+
+        // Datos personales: solo Admin
+        holder.binding.textContactoIntegrante.setVisibility(
+                esAdmin ? View.VISIBLE : View.GONE
+        );
+
+        if (esAdmin) {
+
+            // Permitir navegar al detalle
+            holder.itemView.setClickable(true);
+            holder.itemView.setFocusable(true);
+
+            holder.itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onClick(integrante);
+                }
+            });
+
+        } else {
+
+            // Solo consulta: deshabilitar navegación
+            holder.itemView.setOnClickListener(null);
+            holder.itemView.setClickable(false);
+            holder.itemView.setFocusable(false);
+        }
     }
 
     @Override
@@ -83,33 +132,32 @@ public class ComisionDirectivaAdapter
     }
 
     private String mostrar(String valor) {
+
         return valor == null || valor.trim().isEmpty()
                 ? "-"
                 : valor;
     }
 
-    // Mantener la referencia a las vistas
-    static class IntegranteViewHolder extends RecyclerView.ViewHolder {
+    static class IntegranteViewHolder
+            extends RecyclerView.ViewHolder {
 
         final ItemIntegranteComisionBinding binding;
 
-        IntegranteViewHolder(ItemIntegranteComisionBinding binding) {
+        IntegranteViewHolder(
+                ItemIntegranteComisionBinding binding) {
+
             super(binding.getRoot());
             this.binding = binding;
         }
     }
 
-
     public interface OnIntegranteClickListener {
         void onClick(ComisionDirectiva integrante);
     }
-
-    private OnIntegranteClickListener listener;
 
     public void setOnIntegranteClickListener(
             OnIntegranteClickListener listener) {
 
         this.listener = listener;
     }
-
 }

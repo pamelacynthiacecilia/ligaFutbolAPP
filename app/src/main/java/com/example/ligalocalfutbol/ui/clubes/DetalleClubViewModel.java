@@ -36,6 +36,8 @@ public class DetalleClubViewModel extends AndroidViewModel {
     private final MutableLiveData<Boolean> eliminado =
             new MutableLiveData<>(false);
 
+    private final MutableLiveData<Boolean> puedeConsultarJugadores =
+            new MutableLiveData<>(false);
 
     public DetalleClubViewModel(@NonNull Application application) {
         super(application);
@@ -64,6 +66,11 @@ public class DetalleClubViewModel extends AndroidViewModel {
 
     public void limpiarEliminado() {
         eliminado.setValue(false);
+    }
+
+
+    public LiveData<Boolean> getPuedeConsultarJugadores() {
+        return puedeConsultarJugadores;
     }
 
 
@@ -218,5 +225,41 @@ public class DetalleClubViewModel extends AndroidViewModel {
                     }
                 });
     }
+
+
+    public void consultarAccesoJugadores(int idClub, String token) {
+        // Mantener el botón oculto hasta verificar el permiso.
+        puedeConsultarJugadores.setValue(false);
+
+        if (idClub <= 0 || token == null || token.isEmpty()) {
+            return;
+        }
+
+        ApiClient.getApiClientInterface()
+                .puedeConsultarClub(token, idClub)
+                .enqueue(new Callback<Boolean>() {
+
+                    @Override
+                    public void onResponse(
+                            Call<Boolean> call,
+                            Response<Boolean> response) {
+
+                        boolean permitido =
+                                response.isSuccessful()
+                                        && Boolean.TRUE.equals(response.body());
+
+                        puedeConsultarJugadores.setValue(permitido);
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<Boolean> call,
+                            Throwable t) {
+
+                        puedeConsultarJugadores.setValue(false);
+                    }
+                });
+    }
+
 
 }

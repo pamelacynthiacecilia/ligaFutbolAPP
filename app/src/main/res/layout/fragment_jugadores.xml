@@ -59,6 +59,19 @@
         android:textColor="@color/liga_negro"
         android:textColorHint="#757575" />
 
+
+    <!-- Botón para buscar por DNI -->
+    <Button
+        android:id="@+id/btnBuscarJugador"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Buscar jugador"
+        android:textColor="@color/liga_blanco"
+        android:backgroundTint="@color/liga_negro"
+        android:visibility="gone" />
+
+
     <!-- Área de resultados -->
     <FrameLayout
         android:layout_width="match_parent"
@@ -66,7 +79,7 @@
         android:layout_weight="1"
         android:layout_marginTop="16dp">
 
-        <!-- Listado -->
+        <!-- Listado de jugadores del club -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerJugadores"
             android:layout_width="match_parent"
@@ -74,7 +87,7 @@
             android:clipToPadding="false"
             android:paddingBottom="12dp" />
 
-        <!-- Indicador de carga -->
+        <!-- Indicador de carga para ambos modos -->
         <ProgressBar
             android:id="@+id/progressJugadores"
             android:layout_width="wrap_content"
@@ -82,7 +95,7 @@
             android:layout_gravity="center"
             android:visibility="gone" />
 
-        <!-- Mensaje de error o lista vacía -->
+        <!-- Mensajes del listado -->
         <TextView
             android:id="@+id/textMensajeJugadores"
             android:layout_width="match_parent"
@@ -90,11 +103,22 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="20dp"
-            android:text="No hay jugadores registrados."
             android:textSize="16sp"
             android:textColor="@color/liga_negro"
             android:visibility="gone" />
 
-    </FrameLayout>
+        <!-- Resultado de búsqueda por DNI -->
+        <TextView
+            android:id="@+id/textResultadoDni"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:padding="16dp"
+            android:textSize="16sp"
+            android:textColor="@color/liga_negro"
+            android:visibility="gone" />
+
+
+</FrameLayout>
 
 </LinearLayout>
