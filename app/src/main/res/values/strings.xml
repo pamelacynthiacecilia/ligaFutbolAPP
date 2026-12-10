@@ -9,8 +9,8 @@
 
     <string name="menu_home">Inicio</string>
     <string name="menu_clubes">Clubes</string>
-    <string name="menu_jugadores">Jugadores</string>
-    <string name="menu_categorias">Categorías</string>
+    <string name="menu_jugadores">Buscar jugadores</string>
+    <string name="menu_categorias">Catálogo de categorías</string>
     <string name="menu_comision_directiva">Comisión Directiva</string>
     <string name="menu_usuarios">Usuarios</string>
     <string name="menu_perfil">Datos de perfil</string>

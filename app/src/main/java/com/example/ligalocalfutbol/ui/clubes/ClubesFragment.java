@@ -55,6 +55,18 @@ public class ClubesFragment extends Fragment {
                 SessionManager.leerRol(requireContext())
         );
 
+
+        binding.textClubes.setText(
+                esAdmin ? "Clubes" : "Buscar clubes"
+        );
+
+
+        binding.textDescripcionClubes.setText(
+                esAdmin
+                        ? "Consultá y gestioná los clubes de la liga"
+                        : "Buscá y consultá los clubes de la liga"
+        );
+
         // NUEVO: Crear clubes es exclusivo del Administrador
         binding.btnNuevoClub.setVisibility(
                 esAdmin ? View.VISIBLE : View.GONE

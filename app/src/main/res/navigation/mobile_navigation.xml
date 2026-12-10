@@ -154,7 +154,6 @@
             android:id="@+id/action_detalleClub_to_jugadores"
             app:destination="@id/nav_jugadores" />
 
-
     </fragment>
 
     <fragment
@@ -214,8 +213,11 @@
              android:id="@+id/action_detalleJugador_to_editarJugador"
              app:destination="@id/nav_crear_jugador" />
 
-
      </fragment>
 
+    <!-- Acción global: disponible desde cualquier destino -->
+    <action
+        android:id="@+id/action_global_detalleClub"
+        app:destination="@id/nav_detalle_club" />
 
 </navigation>

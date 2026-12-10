@@ -9,6 +9,7 @@ import com.example.ligalocalfutbol.modelo.CrearIntegranteRequest;
 import com.example.ligalocalfutbol.modelo.Jugador;
 import com.example.ligalocalfutbol.modelo.LoginResponse;
 import com.example.ligalocalfutbol.modelo.LoginView;
+import com.example.ligalocalfutbol.modelo.MiClubResponse;
 
 import java.util.List;
 import java.util.Map;
@@ -52,6 +53,11 @@ public interface ApiClientInterface {
             @Path("id") int id
     );
 
+
+    @GET("api/clubes/miClub")
+    Call<MiClubResponse> obtenerMiClub(
+            @Header("Authorization") String token
+    );
 
     @POST("api/clubes/crear")
     Call<Club> crearClub(
@@ -227,7 +233,6 @@ public interface ApiClientInterface {
             @Path("id") int id,
             @Body Jugador jugador
     );
-
 
     // Consultar si el Presidente puede modificar el pase
     @GET("api/jugadores/puedeModificarDispPase/{id}")

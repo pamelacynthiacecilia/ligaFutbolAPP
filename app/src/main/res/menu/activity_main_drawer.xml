@@ -12,24 +12,25 @@
             android:title="@string/menu_home" />
 
         <item
+            android:id="@+id/nav_mi_club"
+            android:icon="@drawable/escudo"
+            android:title="Mi club"
+            android:checkable="false" />
+
+        <item
             android:id="@+id/nav_clubes"
             android:icon="@drawable/escudo"
             android:title="@string/menu_clubes" />
 
         <item
-            android:id="@+id/nav_categorias"
-            android:icon="@drawable/categorias"
-            android:title="@string/menu_categorias" />
-
-        <item
             android:id="@+id/nav_jugadores"
-            android:icon="@drawable/jugadores_uno"
+            android:icon="@drawable/baseline_search_24"
             android:title="@string/menu_jugadores" />
 
         <item
-            android:id="@+id/nav_comision_directiva"
-            android:icon="@drawable/comision"
-            android:title="@string/menu_comision_directiva" />
+            android:id="@+id/nav_categorias"
+            android:icon="@drawable/categorias"
+            android:title="@string/menu_categorias" />
 
         <item
             android:id="@+id/nav_usuarios"
@@ -40,6 +41,11 @@
             android:id="@+id/nav_perfil"
             android:icon="@drawable/perfil"
             android:title="@string/menu_perfil" />
+
+        <item
+            android:id="@+id/nav_comision_directiva"
+            android:icon="@drawable/comision"
+            android:title="@string/menu_comision_directiva" />
 
     </group>
 

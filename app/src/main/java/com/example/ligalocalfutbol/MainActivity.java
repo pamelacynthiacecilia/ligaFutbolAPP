@@ -3,11 +3,15 @@ package com.example.ligalocalfutbol;
 import android.os.Bundle;
 import android.view.Menu;
 
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.ImageView;
+
+import com.example.ligalocalfutbol.ui.clubes.MiClubViewModel;
 import com.google.android.material.navigation.NavigationView;
 
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -17,6 +21,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.ligalocalfutbol.databinding.ActivityMainBinding;
 import android.content.Intent;
+import android.widget.Toast;
+
 import com.example.ligalocalfutbol.request.SessionManager;
 
 
@@ -130,20 +136,85 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
 
+        // ViewModel para acceder directamente al club del usuario
+        MiClubViewModel miClubViewModel =
+                new ViewModelProvider(this)
+                        .get(MiClubViewModel.class);
+
+        // Observar el ID del club obtenido desde la API
+        miClubViewModel.getIdClub().observe(this, idClub -> {
+
+            if (idClub == null || idClub <= 0) {
+                return;
+            }
+
+            // Limpiar el resultado para evitar repetir la navegación
+            miClubViewModel.limpiarIdClub();
+
+            // Abrir el detalle del club correspondiente
+            Bundle argumentos = new Bundle();
+            argumentos.putInt("idClub", idClub);
+
+            navController.navigate(
+                    R.id.action_global_detalleClub,
+                    argumentos
+            );
+        });
+
+        // Observar posibles errores
+        miClubViewModel.getError().observe(this, error -> {
+
+            if (error != null && !error.isEmpty()) {
+
+                miClubViewModel.limpiarError();
+
+                Toast.makeText(
+                        this,
+                        error,
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
+
 // Solo Admin puede acceder a las opciones administrativas
 
         // VISIBILIDAD DEL MENÚ SEGÚN EL ROL
-
         boolean esAdmin = "Admin".equalsIgnoreCase(rol);
-
         boolean esDirectivo =
                 "Presidente".equalsIgnoreCase(rol)
                         || "Secretario".equalsIgnoreCase(rol);
 
         Menu menu = navigationView.getMenu();
 
+
+        /* Personalizar el nombre según el rol
+        menu.findItem(R.id.nav_clubes)
+                .setTitle(esAdmin ? "Clubes" : "Buscar clubes");*/
+
+
+        MenuItem itemClubes = menu.findItem(R.id.nav_clubes);
+
+        itemClubes.setTitle(
+                esAdmin ? "Clubes" : "Buscar clubes"
+        );
+
+        itemClubes.setIcon(
+                esAdmin
+                        ? R.drawable.escudo
+                        : R.drawable.baseline_search_white
+        );
+
+
+
+        // Acceso directo al club propio
+        menu.findItem(R.id.nav_mi_club)
+                .setVisible(esDirectivo);
+
         // Opciones comunes
         menu.findItem(R.id.nav_home)
+                .setVisible(esAdmin || esDirectivo);
+
+        menu.findItem(R.id.nav_jugadores)
                 .setVisible(esAdmin || esDirectivo);
 
         menu.findItem(R.id.nav_categorias)
@@ -162,9 +233,6 @@ public class MainActivity extends AppCompatActivity {
                 .setVisible(esAdmin);
 
         // vistas específicas del club
-        menu.findItem(R.id.nav_jugadores)
-                .setVisible(false);
-
         menu.findItem(R.id.nav_comision_directiva)
                 .setVisible(false);
 
@@ -174,6 +242,25 @@ public class MainActivity extends AppCompatActivity {
         navigationView.setNavigationItemSelectedListener(item -> {
 
             int id = item.getItemId();
+
+            // Acceso directo a Mi club
+            if (id == R.id.nav_mi_club) {
+
+                if (!esDirectivo) {
+                    return false;
+                }
+
+                // Cerrar el menú lateral
+                drawer.closeDrawer(
+                        androidx.core.view.GravityCompat.START
+                );
+
+                // Consultar el club del usuario autenticado
+                miClubViewModel.cargarMiClub();
+
+                return true;
+            }
+
             if (id == R.id.action_logout) {
 
                 // Eliminar los datos de sesión
